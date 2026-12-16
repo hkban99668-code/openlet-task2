@@ -1,0 +1,11 @@
+/.DS_Store
+.DS_Store
+/workspace
+/models.zip
+/models/**/*.safetensors
+*.log
+*.bag
+*.mp4
+.env*
+__pycache__/
+.venv/

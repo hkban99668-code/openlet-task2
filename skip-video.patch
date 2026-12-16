@@ -1,0 +1,12 @@
+--- a/kuavo_deploy/src/eval/sim_auto_test.py
++++ b/kuavo_deploy/src/eval/sim_auto_test.py
+@@ -224,6 +224,9 @@
+         rewards = []
+         cam_keys = [k for k in observation.keys() if "images" in k or "depth" in k]
+ 
++        if os.environ.get("OPENLET_SKIP_VIDEO") == "1":
++            log_model.info("Skipping rollout frame capture and video encoding")
++            cam_keys = []
+         frame_temp_dirs = {}
+         for k in cam_keys:
+             temp_dir = output_directory / f"temp_frames_{episode}_{k}"
