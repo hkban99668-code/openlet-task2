@@ -1,5 +1,7 @@
 # OpenLET 5W 任务二 · 双臂协同搬箱
 
+**2026-12-16**　第二轮已复核，第三轮待回传结果。按 [第三轮 ACT / DP 方案](ROUND3.md) 在现有 4060 Ti 上先测录像开销，再比较两种模型的 60k、100k 权重。[项目进度](STATUS.md)
+
 [训练说明](TRAINING.md) · [离线比较](ACT_vs_DP_离线对比_20261211.md) · [第二轮逐回合评分](results/round2)
 
 使用 [LeTools-Learning](https://github.com/LejuRobotics/LeTools-Learning/tree/8647bc58770ef8e79ba9526334d25a2259d505f9) 和 LeRobot 0.5.2。models 保存四套配置和校验清单。权重、数据、原始日志与上游源码单独存放。make_cfgs.py 和 offline_eval.py 通过 OPENLET_DATA_ROOT 和 OPENLET_OUTPUT_DIR 配置本地路径。前者在上游仓库根目录运行，会备份并改写训练 YAML。
