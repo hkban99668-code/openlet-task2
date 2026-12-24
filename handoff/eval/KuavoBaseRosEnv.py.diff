@@ -1,0 +1,25 @@
+--- /root/openlet/round3_backup/KuavoBaseRosEnv.py.orig	2026-12-11 11:23:28.799638317 +0800
++++ kuavo_deploy/kuavo_env/KuavoBaseRosEnv.py	2026-12-16 17:07:15.286086800 +0800
+@@ -757,11 +757,10 @@
+         if session is not None:
+             session.check_interrupt()
+         t0 = time.time()
+-        log_robot.info(f"action: {action}")
+-        # check clip action in action space
++        # R3: do not log the full 39-D action every step (was ~5 ms/step of formatting + I/O)
+         action = self.check_action(action, mode='default')
+         t1 = time.time()
+-        log_robot.info(f"clip action: {action}, check time: {t1 - t0:.3f}s")
++        log_robot.debug(f"check action time: {t1 - t0:.3f}s")
+ 
+ 
+ 
+@@ -1156,7 +1155,7 @@
+         if self.use_5w_wholebody:
+             state_parts.append(np.asarray(self.arm_state["lower_body"]))
+         obs["observation.state"] = np.concatenate(state_parts, axis=0)
+-        log_robot.info(f"STATE: contained {state_keys}, concated value: {obs['observation.state']}")
++        # R3: full 36-D state array logging removed from per-step path
+ 
+         obs["observation.state"] = torch.from_numpy(obs["observation.state"]).float().unsqueeze(0)
+         return obs

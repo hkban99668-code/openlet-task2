@@ -1,0 +1,5 @@
+model,seed,score,grasp,base_arrivals,place,time_penalty,over_sec,cmd_Hz,cam_h_Hz,age50_s,age95_s,cam_l_Hz,cam_r_Hz,box1_z_mm,box1_xy_mm,box1_contact_first_step,box1_last_release_step,box1_contact_max_s,box1_contact_sum_s,box1_lift_first_step,box1_first_lift_minus_last_release_s,box1_lift_max_s,box1_lift_sum_s,box2_z_mm,box2_xy_mm,box2_contact_first_step,box2_last_release_step,box2_contact_max_s,box2_contact_sum_s,box2_lift_first_step,box2_first_lift_minus_last_release_s,box2_lift_max_s,box2_lift_sum_s
+r4act60k,28,0,10,0,0,-20.0,27.701,9.4762,3.4751,0.3987,0.6891,3.4751,3.4751,0.0,0.0,,,0,0,,,0,0,0.5624,58.278,48,59,0.4396,0.9492,134,7.5695,0.0595,0.2372
+r4act100k,29,0,10,0,0,-20.0,30.403,9.2009,3.6718,0.3722,0.503,3.6718,3.6718,0.7024,35.8649,,,0,0,504,,0.1011,0.4287,16.489,123.8866,485,489,0.1599,0.2994,138,-37.9811,0.0543,0.6689
+r4act60k,31,0,10,0,0,-20.0,34.262,9.2041,3.4179,0.3903,0.6675,3.4179,3.4179,0.371,5.0085,,,0,0,,,0,0,0.4609,81.0875,48,59,0.0781,0.9443,135,7.6469,0.1487,0.3958
+r4act60k,32,0,10,0,0,-20.0,32.347,9.2037,3.5595,0.3808,0.6002,3.5595,3.5595,0.1708,2.007,,,0,0,,,0,0,0.3656,67.1555,47,48,0.0178,0.0279,136,8.8362,0.1461,0.3936

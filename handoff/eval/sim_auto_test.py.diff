@@ -1,0 +1,232 @@
+--- /root/openlet/round3_backup/sim_auto_test.py.orig	2026-12-11 11:23:28.801245546 +0800
++++ kuavo_deploy/src/eval/sim_auto_test.py	2026-12-16 17:07:12.660643500 +0800
+@@ -67,6 +67,13 @@
+ log_model = setup_logger("model")
+ log_robot = setup_logger("robot")
+ 
++# Round3 (4060Ti) eval-client patches:
++# - R3_SAVE_FRAMES=1 restores the original per-step PNG saving + end-of-episode mp4 encoding;
++#   default 0 skips both (scoring clock is wall clock and includes them).
++# - R3_WARMUP_STEPS warm-up select_action calls before /simulator/start, followed by policy.reset().
++R3_SAVE_FRAMES = os.environ.get("R3_SAVE_FRAMES", "0") == "1"
++R3_WARMUP_STEPS = int(os.environ.get("R3_WARMUP_STEPS", "3"))
++
+ from kuavo_deploy.kuavo_env.KuavoSimEnv import KuavoSimEnv
+ from kuavo_deploy.kuavo_env.KuavoRealEnv import KuavoRealEnv
+ from kuavo_deploy.utils.ros_manager import ROSManager
+@@ -211,6 +218,25 @@
+         observation, info = env.reset(seed=seed)
+         if cfg.policy_type != "client":
+             observation = inject_task_prompt(observation, task_prompt)
++        # R3: warm-up on the real reset observation before /simulator/start (scoring clock),
++        # then reset policy state so the chunk queue / DP history starts clean.
++        if cfg.policy_type != "client" and R3_WARMUP_STEPS > 0:
++            try:
++                wobs = preprocessor(inject_task_prompt(observation, task_prompt))
++                tw0 = time.time()
++                with torch.inference_mode():
++                    for _ in range(R3_WARMUP_STEPS):
++                        _ = postprocessor(policy.select_action(wobs))
++                log_model.info(
++                    f"R3 warmup: {R3_WARMUP_STEPS} steps in {time.time() - tw0:.3f}s, resetting policy"
++                )
++                policy.reset()
++            except Exception as exc:
++                log_model.warning(f"R3 warmup skipped: {exc}")
++                try:
++                    policy.reset()
++                except Exception:
++                    pass
+         # first_img =  (observation["observation.images.head_cam_h"].squeeze().permute(1,2,0).numpy()*255).astype(np.uint8)
+ 
+         # import cv2
+@@ -225,15 +251,21 @@
+         cam_keys = [k for k in observation.keys() if "images" in k or "depth" in k]
+ 
+         frame_temp_dirs = {}
+-        for k in cam_keys:
+-            temp_dir = output_directory / f"temp_frames_{episode}_{k}"
+-            temp_dir.mkdir(parents=True, exist_ok=True)
+-            frame_temp_dirs[k] = temp_dir
++        if R3_SAVE_FRAMES:
++            for k in cam_keys:
++                temp_dir = output_directory / f"temp_frames_{episode}_{k}"
++                temp_dir.mkdir(parents=True, exist_ok=True)
++                frame_temp_dirs[k] = temp_dir
+ 
+ 
+         average_exec_time = 0
+         average_action_infer_time = 0
+         average_step_time = 0
++        r3_infer = []
++        r3_env = []
++        r3_post = []
++        r3_total = []
++        r3_ep_wall_start = time.time()
+ 
+         step = 0
+         done = False
+@@ -262,31 +294,30 @@
+                         with torch.inference_mode():
+                             action = policy.select_action(observation)
+                         action = postprocessor(action)
+-                    log_model.info(f"Step {step}: predict action {action}")
+-                    # print(f"action: {action}, action.shape: {action.shape}, action min: {action.min()}, action max: {action.max()}")
+                     action_infer_time = time.time()
+-                    log_model.info(f"episode {episode}, step {step}, action infer time: {action_infer_time - start_time:.3f}s")
+-                    average_action_infer_time += action_infer_time - start_time
++                    infer_dt = action_infer_time - start_time
++                    average_action_infer_time += infer_dt
+ 
+                     numpy_action = action.squeeze(0).cpu().numpy()
+ 
+-                    log_model.info(f"Step {step}: Executing action {numpy_action}")
+                     observation, reward, terminated, truncated, info = env.step(numpy_action)
+                     if cfg.policy_type != "client":
+                         observation = inject_task_prompt(observation, task_prompt)
+ 
+                     exec_time = time.time()
+-                    log_model.debug(f"step {step}: exec time: {exec_time - action_infer_time:.3f}s")
+-                    average_exec_time += exec_time - action_infer_time
++                    env_dt = exec_time - action_infer_time
++                    average_exec_time += env_dt
+ 
+                     rewards.append(reward)
+ 
+-                    for k in cam_keys:
+-                        frame_path = frame_temp_dirs[k] / f"frame_{step:04d}.png"
+-                        img = (observation[k].squeeze(0).cpu().numpy().transpose(1, 2, 0) * 255).astype(np.uint8)
+-                        if img.shape[-1] == 1:
+-                            img = img.squeeze(-1)
+-                        imageio.imwrite(str(frame_path), img)
++                    # R3: optional per-step PNG capture (off by default; was ~0.3 s/step)
++                    if R3_SAVE_FRAMES:
++                        for k in cam_keys:
++                            frame_path = frame_temp_dirs[k] / f"frame_{step:04d}.png"
++                            img = (observation[k].squeeze(0).cpu().numpy().transpose(1, 2, 0) * 255).astype(np.uint8)
++                            if img.shape[-1] == 1:
++                                img = img.squeeze(-1)
++                            imageio.imwrite(str(frame_path), img)
+ 
+                     # The rollout is considered done when the success state is reached (i.e. terminated is True),
+                     # or the maximum number of iterations is reached (i.e. truncated is True)
+@@ -295,8 +326,16 @@
+                     step += 1
+ 
+                     end_time = time.time()
+-                    log_model.debug(f"Step {step} time: {end_time - start_time:.3f}s")
+-                    average_step_time += end_time - start_time
++                    post_dt = end_time - exec_time
++                    total_dt = end_time - start_time
++                    average_step_time += total_dt
++                    r3_infer.append(infer_dt)
++                    r3_env.append(env_dt)
++                    r3_post.append(post_dt)
++                    r3_total.append(total_dt)
++                    log_model.info(
++                        f"R3STEP ep={episode} step={step} infer={infer_dt:.4f} env={env_dt:.4f} post={post_dt:.4f} total={total_dt:.4f}"
++                    )
+ 
+             finally:
+                 if async_runner is not None:
+@@ -310,19 +349,52 @@
+         log_model.info(f"average step time: {average_step_time / step:.3f}s")
+         log_model.info(f"average sleep time: {env.unwrapped.average_sleep_time / step:.3f}s")
+ 
+-        for cam in cam_keys:
+-            temp_dir = frame_temp_dirs[cam]
+-            frame_files = sorted(temp_dir.glob("frame_*.png"))
+-            frames = [imageio.imread(str(f)) for f in frame_files]
+-            output_path = output_directory / f"rollout_{episode}_{cam}.mp4"
+-            save_rollout_video(output_path, frames, fps)
+-
+-
+-            for f in frame_files:
+-                f.unlink()
+-            temp_dir.rmdir()
++        # R3: per-episode timing distribution (mean/P50/P95/max, seconds)
++        def _r3stat(a):
++            if not a:
++                return {}
++            arr = np.sort(np.asarray(a, dtype=np.float64))
++            return {
++                "n": int(arr.size),
++                "mean": float(arr.mean()),
++                "p50": float(arr[int(0.50 * (arr.size - 1))]),
++                "p95": float(arr[int(0.95 * (arr.size - 1))]),
++                "max": float(arr.max()),
++                "sum": float(arr.sum()),
++            }
++
++        r3_summary = {
++            "episode": episode,
++            "steps": step,
++            "ep_wall_before_release": time.time() - r3_ep_wall_start,
++            "infer": _r3stat(r3_infer),
++            "env_step": _r3stat(r3_env),
++            "post_step": _r3stat(r3_post),
++            "total": _r3stat(r3_total),
++        }
++        log_model.info(f"R3DIAG episode={episode} steps={step} " + json.dumps(r3_summary))
++        try:
++            with (output_directory / f"r3_timings_ep{episode}.json").open("w") as f:
++                json.dump({"summary": r3_summary, "infer": r3_infer, "env": r3_env,
++                           "post": r3_post, "total": r3_total}, f)
++        except Exception as exc:
++            log_model.warning(f"R3 diag write failed: {exc}")
++
++        if R3_SAVE_FRAMES:
++            t_enc0 = time.time()
++            for cam in cam_keys:
++                temp_dir = frame_temp_dirs[cam]
++                frame_files = sorted(temp_dir.glob("frame_*.png"))
++                frames = [imageio.imread(str(f)) for f in frame_files]
++                output_path = output_directory / f"rollout_{episode}_{cam}.mp4"
++                save_rollout_video(output_path, frames, fps)
++
++                for f in frame_files:
++                    f.unlink()
++                temp_dir.rmdir()
+ 
+-            del frames
++                del frames
++            log_model.info(f"R3 video encode time: {time.time() - t_enc0:.3f}s")
+ 
+         success = success_evt.is_set()
+ 
+@@ -395,12 +467,14 @@
+     success_count = 0
+     for episode in range(eval_episodes):
+ 
++        t_wait0 = time.time()
+         while not init_evt.is_set():
+             log_robot.info("Waiting for env init...")
+             if not check_control_signals():
+                 log_robot.info("🛑 收到停止信号，退出机械臂运动")
+                 return
+             time.sleep(1)
++        log_model.info(f"R3INIT episode={episode+1} init_wait={time.time() - t_wait0:.3f}s")
+         try:
+             result = run_single_episode(config, policy, preprocessor, postprocessor, episode, output_directory)
+             log_robot.info(f"Episode {episode+1} completed with return code: {result}")
+@@ -410,8 +484,10 @@
+                 policy.reset()
+ 
+             # 强制垃圾回收和GPU缓存清理
++            t_gc0 = time.time()
+             gc.collect()
+             torch.cuda.empty_cache()
++            log_model.info(f"R3GC episode={episode+1} gc_time={time.time() - t_gc0:.3f}s")
+ 
+         except Exception as e:
+             log_robot.error(f"Exception during episode {episode+1}: {e}")
+@@ -441,7 +517,9 @@
+             log_file.write("\n")
+             log_file.write(f"Success Count: {success_count} / Already eval episodes: {episode+1}")
+ 
++        t_r0 = time.time()
+         safe_reset_service(reset_service)
++        log_model.info(f"R3RESET episode={episode+1} reset_service_call={time.time() - t_r0:.3f}s")
+         init_evt.clear()
+         success_evt.clear()
+ 

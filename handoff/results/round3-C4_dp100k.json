@@ -1,0 +1,208 @@
+{
+  "model_name": "dp100k",
+  "session_id": "20261216T183933_pid22237",
+  "task_id": 2,
+  "valid_rounds": 5,
+  "score_sum": 0,
+  "average": 0.0,
+  "rounds": [
+    {
+      "model_name": "dp100k",
+      "session_id": "20261216T183933_pid22237",
+      "task_id": 2,
+      "round": 1,
+      "seed": 28,
+      "finish_reason": "reset",
+      "score": 0,
+      "score_values": {
+        "total": 0,
+        "components": {
+          "grasp": 10,
+          "base_arrivals": 0,
+          "place": 0,
+          "time_penalty": -20.0,
+          "over_sec": 35.521
+        }
+      }
+    },
+    {
+      "model_name": "dp100k",
+      "session_id": "20261216T183933_pid22237",
+      "task_id": 2,
+      "round": 2,
+      "seed": 29,
+      "finish_reason": "reset",
+      "score": 0,
+      "score_values": {
+        "total": 0,
+        "components": {
+          "grasp": 0,
+          "base_arrivals": 0,
+          "place": 0,
+          "time_penalty": -20.0,
+          "over_sec": 31.485
+        }
+      }
+    },
+    {
+      "model_name": "dp100k",
+      "session_id": "20261216T183933_pid22237",
+      "task_id": 2,
+      "round": 3,
+      "seed": 30,
+      "finish_reason": "reset",
+      "score": 0,
+      "score_values": {
+        "total": 0,
+        "components": {
+          "grasp": 0,
+          "base_arrivals": 0,
+          "place": 0,
+          "time_penalty": -20.0,
+          "over_sec": 34.013
+        }
+      }
+    },
+    {
+      "model_name": "dp100k",
+      "session_id": "20261216T183933_pid22237",
+      "task_id": 2,
+      "round": 4,
+      "seed": 31,
+      "finish_reason": "reset",
+      "score": 0,
+      "score_values": {
+        "total": 0,
+        "components": {
+          "grasp": 0,
+          "base_arrivals": 0,
+          "place": 0,
+          "time_penalty": -20.0,
+          "over_sec": 31.835
+        }
+      }
+    },
+    {
+      "model_name": "dp100k",
+      "session_id": "20261216T183933_pid22237",
+      "task_id": 2,
+      "round": 5,
+      "seed": 32,
+      "finish_reason": "reset",
+      "score": 0,
+      "score_values": {
+        "total": 0,
+        "components": {
+          "grasp": 0,
+          "base_arrivals": 0,
+          "place": 0,
+          "time_penalty": -20.0,
+          "over_sec": 31.041
+        }
+      }
+    }
+  ],
+  "run_rounds": 5,
+  "all_rounds": [
+    {
+      "model_name": "dp100k",
+      "session_id": "20261216T183933_pid22237",
+      "task_id": 2,
+      "round": 1,
+      "seed": 28,
+      "finish_reason": "reset",
+      "score": 0,
+      "score_values": {
+        "total": 0,
+        "components": {
+          "grasp": 10,
+          "base_arrivals": 0,
+          "place": 0,
+          "time_penalty": -20.0,
+          "over_sec": 35.521
+        }
+      },
+      "valid": true
+    },
+    {
+      "model_name": "dp100k",
+      "session_id": "20261216T183933_pid22237",
+      "task_id": 2,
+      "round": 2,
+      "seed": 29,
+      "finish_reason": "reset",
+      "score": 0,
+      "score_values": {
+        "total": 0,
+        "components": {
+          "grasp": 0,
+          "base_arrivals": 0,
+          "place": 0,
+          "time_penalty": -20.0,
+          "over_sec": 31.485
+        }
+      },
+      "valid": true
+    },
+    {
+      "model_name": "dp100k",
+      "session_id": "20261216T183933_pid22237",
+      "task_id": 2,
+      "round": 3,
+      "seed": 30,
+      "finish_reason": "reset",
+      "score": 0,
+      "score_values": {
+        "total": 0,
+        "components": {
+          "grasp": 0,
+          "base_arrivals": 0,
+          "place": 0,
+          "time_penalty": -20.0,
+          "over_sec": 34.013
+        }
+      },
+      "valid": true
+    },
+    {
+      "model_name": "dp100k",
+      "session_id": "20261216T183933_pid22237",
+      "task_id": 2,
+      "round": 4,
+      "seed": 31,
+      "finish_reason": "reset",
+      "score": 0,
+      "score_values": {
+        "total": 0,
+        "components": {
+          "grasp": 0,
+          "base_arrivals": 0,
+          "place": 0,
+          "time_penalty": -20.0,
+          "over_sec": 31.835
+        }
+      },
+      "valid": true
+    },
+    {
+      "model_name": "dp100k",
+      "session_id": "20261216T183933_pid22237",
+      "task_id": 2,
+      "round": 5,
+      "seed": 32,
+      "finish_reason": "reset",
+      "score": 0,
+      "score_values": {
+        "total": 0,
+        "components": {
+          "grasp": 0,
+          "base_arrivals": 0,
+          "place": 0,
+          "time_penalty": -20.0,
+          "over_sec": 31.041
+        }
+      },
+      "valid": true
+    }
+  ]
+}

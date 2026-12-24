@@ -1,0 +1,25 @@
+env:
+  inference_env: sim
+  platform_type: 5w
+  eef_type: sg100
+  which_arm: both
+  ros_rate: 10
+  control_rate: 100
+  image_size:
+  - 640
+  - 480
+  5w_base_move: true
+  5w_wholebody: false
+  camera_encoding: jpeg
+  sg100_dof_needed: 11
+inference:
+  policy_type: act
+  pretrained_path: outputs/pretrained_model
+  eval_episodes: 1
+  max_episode_steps: 650
+  device: cuda
+  seed: 28
+  start_seed: 28
+  task_prompt: Pick and Place
+  async_inference: false
+  aggregate_fn_name: weighted_average
