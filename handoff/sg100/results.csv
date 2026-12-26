@@ -1,0 +1,7 @@
+test,condition,episodes,frames,normalized_action_mae,hand_mae_rad,thumb_index_mae_rad,vx_mae_m_s,vy_mae_m_s,yaw_rate_mae_rad_s,yaw_integral_error_rad
+sg100_units,original,50,714,,0.270511,0.337677,0.014102,0.006373,0.020565,
+sg100_units,radians,50,714,,0.005262,0.012583,0.014302,0.006441,0.020130,
+act_refresh,100,10,3591,0.07588,,,0.012944,0.012849,0.058810,0.136813
+act_refresh,50,10,3591,0.06471,,,0.012468,0.007584,0.038789,0.282557
+act_refresh,20,10,3591,0.04648,,,0.008536,0.005969,0.031498,0.281207
+act_refresh,10,10,3591,0.04284,,,0.008574,0.005467,0.025783,0.281660
