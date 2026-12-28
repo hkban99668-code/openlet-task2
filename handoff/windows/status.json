@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at_beijing": "2026-12-28 14:22:27 +08:00",
+  "generated_at_beijing": "2026-12-28 14:22:42 +08:00",
   "source": "landed results under results/round*/summary.csv and results/round*/<tag>/average.json + local curated session notes; no process state inspected",
   "latest_valid": {
     "round": "round9",
