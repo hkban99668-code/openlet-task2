@@ -1,6 +1,6 @@
 # OpenLET 5W 任务二 — Windows 实验进度
 
-- 最近更新时间：**2026-12-28 18:12:45（北京时间 / UTC+8）**
+- 最近更新时间：**2026-12-28 18:13:25（北京时间 / UTC+8）**
 - 同步分支：`progress/windows`；固定进度页：`handoff/windows/STATUS.md`
 - 仓库：https://github.com/hkban99668-code/openlet-task2
 - 自动生成说明：本页由 Windows 端同步脚本生成，只读取已落盘的汇总结果与本机维护的会话笔记；**不检查进程状态，不从“正在运行”推断实验结论**。
@@ -68,16 +68,16 @@
 
 - **编号**：`round10-act40_28-seed28`
 - **主题**：round10 act40_28：复制 round9 act10 模型配置，仅将 config.json 的 n_action_steps 10→40，用原版权重/归一化统计跑 seed 28 单回合有效评测，并核对闭手命令/反馈与真实抬箱证据
-- **状态**：已完成（本地结果与分析已落盘；进度页同步与 issue #1 回填见步骤 6–7）
+- **状态**：已完成
 - **步骤清单（已落盘进度）**：
   1. 读取 round9 act10_28 的脚本、模型配置、权重与结果结构，确定可复用流程 — 完成
   2. 创建候选 r10_act40：完整复制 r9 act10 模型目录，仅将 config.json n_action_steps 10→40，核对配置差异与权重 SHA-256 — 完成（仅 1 处差异；权重 SHA-256 一致；其余文件逐字节一致）
   3. 核对仿真环境/容器状态，按 round9 相同环境、初始化、650 步上限与计分规则启动 seed 28 单回合 — 完成（有效计分回合，finish_reason=reset，valid_rounds=1，init failed_attempts=0）
   4. 监控并保存日志、帧/录像与结果 — 完成（原始日志/CSV/帧保存在 Windows 本机；已生成 cam_h 录像与关键窗口 3 路视频）
   5. 分析左右手首次闭手命令/实际关节反馈、箱体高度轨迹/离桌持续时间/held/lifted、分项与频率 — 完成
-  6. 将经检查的汇总数据写入 progress/windows 的 handoff/windows/STATUS.md 并推送 — 完成（本次同步提交）
-  7. 推送完成后把提交链接回填到 GitHub issue #1 — 待执行
-- **下一步动作**：推送 progress/windows 并在成功后把提交链接回填 GitHub issue #1
+  6. 将经检查的汇总数据写入 progress/windows 的 handoff/windows/STATUS.md 并推送 — 完成（提交 fbd1590620526fbdd13ac55b4a4696465e0377d9）
+  7. 推送完成后把提交链接回填到 GitHub issue #1 — 完成（issue #1 评论已回填）
+- **下一步动作**：本轮已完成；等待用户决定下一步排查/实验方向
 
 ## 8. 附件
 
@@ -86,4 +86,4 @@
 - 仓库既有交接材料：[handoff/README.md](../README.md)；[handoff/results/](../results/)
 
 ---
-生成时间：2026-12-28 18:12:45（北京时间 / UTC+8）。若需人工更新，请修改本机会话笔记后触发同步脚本；请勿直接在 GitHub 网页上改写本页后与本机同步脚本并发冲突。
+生成时间：2026-12-28 18:13:25（北京时间 / UTC+8）。若需人工更新，请修改本机会话笔记后触发同步脚本；请勿直接在 GitHub 网页上改写本页后与本机同步脚本并发冲突。

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at_beijing": "2026-12-28 18:12:45 +08:00",
+  "generated_at_beijing": "2026-12-28 18:13:25 +08:00",
   "source": "landed results under results/round*/summary.csv and results/round*/<tag>/average.json + local curated session notes; no process state inspected",
   "latest_valid": {
     "round": "round10",
@@ -184,16 +184,16 @@
   "current_task": {
     "id": "round10-act40_28-seed28",
     "title": "round10 act40_28：复制 round9 act10 模型配置，仅将 config.json 的 n_action_steps 10→40，用原版权重/归一化统计跑 seed 28 单回合有效评测，并核对闭手命令/反馈与真实抬箱证据",
-    "status": "已完成（本地结果与分析已落盘；进度页同步与 issue #1 回填见步骤 6–7）",
+    "status": "已完成",
     "steps": [
       "读取 round9 act10_28 的脚本、模型配置、权重与结果结构，确定可复用流程 — 完成",
       "创建候选 r10_act40：完整复制 r9 act10 模型目录，仅将 config.json n_action_steps 10→40，核对配置差异与权重 SHA-256 — 完成（仅 1 处差异；权重 SHA-256 一致；其余文件逐字节一致）",
       "核对仿真环境/容器状态，按 round9 相同环境、初始化、650 步上限与计分规则启动 seed 28 单回合 — 完成（有效计分回合，finish_reason=reset，valid_rounds=1，init failed_attempts=0）",
       "监控并保存日志、帧/录像与结果 — 完成（原始日志/CSV/帧保存在 Windows 本机；已生成 cam_h 录像与关键窗口 3 路视频）",
       "分析左右手首次闭手命令/实际关节反馈、箱体高度轨迹/离桌持续时间/held/lifted、分项与频率 — 完成",
-      "将经检查的汇总数据写入 progress/windows 的 handoff/windows/STATUS.md 并推送 — 完成（本次同步提交）",
-      "推送完成后把提交链接回填到 GitHub issue #1 — 待执行"
+      "将经检查的汇总数据写入 progress/windows 的 handoff/windows/STATUS.md 并推送 — 完成（提交 fbd1590620526fbdd13ac55b4a4696465e0377d9）",
+      "推送完成后把提交链接回填到 GitHub issue #1 — 完成（issue #1 评论已回填）"
     ],
-    "next_immediate": "推送 progress/windows 并在成功后把提交链接回填 GitHub issue #1"
+    "next_immediate": "本轮已完成；等待用户决定下一步排查/实验方向"
   }
 }
