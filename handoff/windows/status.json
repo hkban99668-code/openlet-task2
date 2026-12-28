@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generated_at_beijing": "2026-12-28 18:13:25 +08:00",
+  "generated_at_beijing": "2026-12-28 18:50:38 +08:00",
   "source": "landed results under results/round*/summary.csv and results/round*/<tag>/average.json + local curated session notes; no process state inspected",
   "latest_valid": {
-    "round": "round10",
-    "round_num": 10,
-    "tag": "act40_28",
-    "experiment_id": "R10-act40_28",
-    "model_version": "ACT-clean-100k（原版权重/统计，仅 n_action_steps=40）",
+    "round": "round11",
+    "round_num": 11,
+    "tag": "rad40_28",
+    "experiment_id": "R11-rad40_28",
+    "model_version": "ACT-clean-100k + SG100 弧度缩放统计（仅 n_action_steps=40；计时路径未改）",
     "seed": "28",
     "valid_rounds": 1,
     "status": "有效计分",
@@ -17,13 +17,13 @@
     "base_arrivals": "0",
     "place": "0",
     "time_penalty": "-20",
-    "over_sec": "33.746",
+    "over_sec": "31.503",
     "loop_hz": "9.2",
-    "infer_mean_ms": "13.5",
-    "cam_hz_recorded": "3.42",
-    "cam_age_mean_s": "0.287",
-    "change": "config.json n_action_steps 10->40 only (weights/stats unchanged; model r10_act40 copied from r9_act10)",
-    "note": "valid; hands close from +3.505s cmd / +3.630s actual feedback; box1 lifted flag 34ms -> grasp 10 but z rise <=0.53mm; box2 transient z +50.8mm for 0.48s then fell back, no sustained off-table evidence; base_arrivals 0, place 0"
+    "infer_mean_ms": "10.7",
+    "cam_hz_recorded": "-",
+    "cam_age_mean_s": "-",
+    "change": "SG100 hand stats replaced with validated radian version only (weights unchanged; config n_action_steps=40 as act40_28); pre-timing-fix control",
+    "note": "valid; CMD first close +3.659s / feedback +3.827s, max 1.37/1.34 rad sustained; box1/box2 z rise <=0.77/0.63mm, lifted flags transient 0.144/0.095s, held2 0.067s non-overlapping, no stable lift; base path 2.69m, official base_arrivals 0, place 0"
   },
   "runs": [
     {
@@ -140,6 +140,52 @@
       "cam_age_mean_s": "0.287",
       "change": "config.json n_action_steps 10->40 only (weights/stats unchanged; model r10_act40 copied from r9_act10)",
       "note": "valid; hands close from +3.505s cmd / +3.630s actual feedback; box1 lifted flag 34ms -> grasp 10 but z rise <=0.53mm; box2 transient z +50.8mm for 0.48s then fell back, no sustained off-table evidence; base_arrivals 0, place 0"
+    },
+    {
+      "round": "round11",
+      "round_num": 11,
+      "tag": "rad40_28",
+      "experiment_id": "R11-rad40_28",
+      "model_version": "ACT-clean-100k + SG100 弧度缩放统计（仅 n_action_steps=40；计时路径未改）",
+      "seed": "28",
+      "valid_rounds": 1,
+      "status": "有效计分",
+      "finish_reason": "reset",
+      "total": "0",
+      "grasp": "10",
+      "base_arrivals": "0",
+      "place": "0",
+      "time_penalty": "-20",
+      "over_sec": "31.503",
+      "loop_hz": "9.2",
+      "infer_mean_ms": "10.7",
+      "cam_hz_recorded": "-",
+      "cam_age_mean_s": "-",
+      "change": "SG100 hand stats replaced with validated radian version only (weights unchanged; config n_action_steps=40 as act40_28); pre-timing-fix control",
+      "note": "valid; CMD first close +3.659s / feedback +3.827s, max 1.37/1.34 rad sustained; box1/box2 z rise <=0.77/0.63mm, lifted flags transient 0.144/0.095s, held2 0.067s non-overlapping, no stable lift; base path 2.69m, official base_arrivals 0, place 0"
+    },
+    {
+      "round": "round11",
+      "round_num": 11,
+      "tag": "rad40_28_timingfix",
+      "experiment_id": "R11-rad40_28_timingfix",
+      "model_version": "ACT-clean-100k + SG100 弧度缩放统计（仅 n_action_steps=40；清理后移至官方结算后的单独计时验证）",
+      "seed": "28",
+      "valid_rounds": 1,
+      "status": "有效计分",
+      "finish_reason": "reset",
+      "total": "0",
+      "grasp": "0",
+      "base_arrivals": "0",
+      "place": "0",
+      "time_penalty": "-20",
+      "over_sec": "25.945",
+      "loop_hz": "9.19",
+      "infer_mean_ms": "14.8",
+      "cam_hz_recorded": "-",
+      "cam_age_mean_s": "-",
+      "change": "separate timing-path verification: GC/CUDA cleanup + policy.reset moved after official /simulator/reset settlement; NOT part of rad40_28 controlled comparison",
+      "note": "valid; cleanup block after R3DIAG 0.022s vs 5.109s before, official settlement +70.950s then R3GC at +77.103s (6.119s after); scoring 70.945s = 5.558s shorter than rad40_28; grasp 0, base/place 0"
     }
   ],
   "invalid_episodes": [
@@ -154,46 +200,58 @@
     }
   ],
   "verified_conclusions": [
-    "round10 act40_28 配置核对：模型目录由 round9 的 act10 模型完整复制；config.json 与 round9 的排序 JSON 差异仅 n_action_steps 10→40（chunk_size 100 不变），与原版 100k 相比仅 100→40；model.safetensors SHA-256 为 6f25516e443d42a8f4a7e6273dd829ea39655dd839a6270892ed1083032c969b（与原版期望一致），归一化统计及 processor 文件逐字节一致。仿真环境、初始化、650 步上限、计分规则与底盘死区未改，未重训、未提交官网。",
-    "round10 act40_28 seed 28 为有效计分回合（r10act40_28，finish_reason=reset，valid_rounds=1）：总分 0（grasp 10 + base_arrivals 0 + place 0 - time_penalty 20.0，原始 -10 截断为 0；over_sec 33.746 s）；循环频率 9.197 Hz（649/70.570 s，平均单步 0.1086 s，平均推理 13.48 ms）；相机回合内约 3.42 Hz（cam_h 平均图像龄 0.287 s）；底盘水平位移 0.0369 m，底盘到达 0。",
-    "round10 act40_28 双手闭手：通过 SG100 joint0 阈值 q>0.157；左手/右手命令首次非零均在 +3.414 s（0.0428/0.0429），首次越阈值均在 +3.505 s（0.2308，step 37），首个脉冲 +3.505–3.797 s 峰值 0.6349/0.6363；实际关节反馈首次越阈值均在 +3.630 s（0.1873/0.1872，step 38），首个脉冲 +3.630–4.091 s 峰值 0.5789/0.5794，后续最高 0.6450/0.6451；命令到反馈穿越滞后 0.125 s，左右对称。与 round9（n_action_steps=10 双手全程未闭合）不同，n_action_steps=40 执行到了闭手阶段且命令被实际执行，但首次闭手仍晚至 +3.5 s。",
-    "round10 act40_28 抬箱核对（无持续离桌证据）：box1 最大抬升仅 +0.53 mm（+23.162 s，>0.5 mm 仅 0.015 s），但 state_box_1 在 +23.1264–23.1602 s 出现 lifted 标志 34 ms（当时 z 抬升约 0.19 mm），计分器据此给出 grasp 10；state_held1 全程从未为 true。box2 最大抬升 +50.8 mm（+23.170 s），>0.5 mm 持续 0.476 s、>5 mm 持续 0.416 s（+22.938–23.354 s），随后落回桌面高度并永久平移约 48.5 mm；state_box_2 从未出现 lifted 标志；state_held2 仅在 +11.81–12.01 s 短暂为 true（6 段合计 0.128 s，与隆起不重合），+22.89–23.37 s 隆起期间无 held。结论：即使触发 lifted（box1 瞬态 34 ms）也无持续离桌证据，grasp 10 不代表真实搬运成功；base_arrivals 0、place 0。",
+    "Issue #2 计分器源码核对：Task2Scorer 常量 BASE_TIME_SEC=45.0、OVER_PENALTY_PER_SEC=1.0、OVER_PENALTY_CAP=20.0；over=end-start-45，penalty=min(20, over)，time_penalty=-round(penalty,3)，total=max(0, grasp+base_arrivals+place+bonus-penalty)；grasp=10*len(lifted)，base_arrivals=20*min(visits,2)，place=15*len(placed)，全部完成 bonus=10。README 写 60 s 与代码/日志不符，实际生效为 45 s（两局 over_sec 均与 45 s 完全吻合）。里程碑为粘滞集合，查看器按 10 Hz 采样（标志短于采样周期可能漏采）。",
+    "Issue #2 计时起点/结算点：计分时钟在模型入口处理 /simulator/start 时启动（model score clock started），此前 3 步 warmup 不计分；本任务无官方 /simulator/success，650 步后由 reset 触发结算，模型入口先 finalize score 再完成 observer 采样与写分，finish_reason=reset。",
+    "Issue #2 round10 act40_28 计时拆分：官方 78.746 s（over_sec 33.746 + 45）。首步日志相对计分起点 +0.307 s；首末日志跨度 70.570 s；末步日志到官方结算 7.869 s，其中 R3DIAG 到关闭环境的清理块 7.218 s、R3GC（policy.reset+GC+清缓存）0.550 s、env.close 0.067 s，其余为日志/重置调用等。78.746−70.570=8.176 s 的差值 = 0.307 s 前置 + 7.869 s 收尾；录像编码未开启（R3_SAVE_FRAMES=0），不占计分时间。round11 rad40_28 同样复核为清理块 5.109 s + R3GC 0.401 s（官方 76.503 s）。",
+    "Issue #2 清理改动：仅将 run_single_episode 末尾的 gc.collect/torch.cuda.empty_cache 与 episode 外的 policy.reset/gc.collect/torch.cuda.empty_cache 移到 reset 服务调用与官方结算之后；原文件已备份；计分逻辑、650 步上限、成功条件、底盘死区、reset 服务与 scorer 结算流程均未改；未重训、未提交官网。",
+    "Issue #2 单独计时验证 rad40_28_timingfix（seed 28，同一模型，非 rad40 对照的一部分）：有效计分，finish_reason=reset，650 步；总分 0（grasp 0、base_arrivals 0、place 0、time_penalty -20.0、over_sec 25.945）→ 官方计分 70.945 s，较 rad40_28 少 5.558 s。首步日志相对计分起点 +0.175 s，首末日志跨度 70.594 s，末步日志到官方结算仅 0.186 s（清理块 0.022 s、env.close 0.114 s）；官方结算后约 6.15 s 才打印 R3GC（gc_time=6.119 s），证实清理已移出计分段。该局 grasp 0 与 rad40_28 的 grasp 10 不同，不作为抬箱结论对照。",
+    "round11 rad40_28 模型核对：模型目录由已验证的弧度统计 100 步模型完整复制，仅将 config.json 的 n_action_steps 100→40；权重 SHA-256 6f25516e443d42a8f4a7e6273dd829ea39655dd839a6270892ed1083032c969b 与原版一致；归一化统计 SHA-256 51dfdf92bd55d6217c389f4ae9f631f9538d8a2647a522d7d0349664341a4e0a（弧度版）；与 act40 原版统计相比仅 action/observation.state 手指通道 [7..17, 25..35] 变化，缩放比例 1.570000，其余通道最大差 0。未重训。",
+    "round11 rad40_28 官方结果：seed 28 有效计分（valid_rounds=1，finish_reason=reset，650 步，计分时长 76.503 s）；总分 0（grasp 10、base_arrivals 0、place 0、time_penalty -20.0、over_sec 31.503 s）；循环频率约 9.196 Hz（649/70.577 s），平均推理 10.67 ms；对照回合使用原计时路径（清理改动之前），未混入计时优化。",
+    "round11 rad40_28 手部闭手：阈值仍为 joint0 q>0.157；左右手命令首次越阈 +3.659 s（q=0.177），反馈首次越阈 +3.827 s（q=0.266），第一短脉冲后于命令 +6.860 s / 反馈 +6.961 s 进入持续闭手直至回合末，最大命令 1.366/1.367 rad、最大反馈 1.340/1.342 rad；较 act40_28 的峰值 0.645 rad 显著增强，但仍未稳定抬箱。",
+    "round11 rad40_28 抬箱核对（无持续离桌证据）：box1 中心最大升高 +0.766 mm（+8.577 s），>0.5 mm 共 0.051 s，无 >1 mm 时段；box2 最大升高 +0.625 mm（+8.514 s），>0.5 mm 共 0.014 s，无 >1 mm 时段。官方 lifted 标志为瞬态：box1 三段合计 0.144 s（8.502–8.543、12.454–12.481、12.504–12.581 s），box2 一段 0.095 s（8.447–8.542 s）；held1 全程 false，held2 仅 8.367–8.434 s（0.067 s），与 lifted/升高均不重合；稳定抬箱（≥5 mm 连续 ≥0.5 s）定义下无，持续离桌 0 s。官方 grasp 10 来自瞬态 lifted 标志被计分器采到，不代表持续搬起。",
+    "round11 rad40_28 遥测缺口：monitor 仅记录箱体中心 xyz，不记录箱体姿态/四元数、碰撞几何与接触力；原始 rosbag 也缺箱体位姿/接触 topic。官方 lifted 条件为无桌面支撑且全部碰撞几何高于桌面（无最小抬高），中心升高 <0.8 mm 时仍可能因倾斜触发；现有数据能证明无持续离桌，但不能还原倾角。该对照回合相机帧与 recorder CSV 因启动脚本路径编码问题未生成，手/箱结论基于 monitor、sg CSV 与 rosbag 位姿提取。",
+    "round11 rad40_28 手腕-箱相对位姿：首次闭手时 eef（手腕端）高于箱中心约 0.365 m；事件窗口内左手相对 box2 水平距约 0.166 m、dz +0.182 m，右手相对 box1 水平距约 0.33 m、dz +0.207 m；全程最小三维距 L-box2 0.227 m、R-box1 0.363 m，均未形成双手夹持同一箱的几何。",
+    "round11 rad40_28 底盘：实际路径 2.691 m、最大离起点 1.377 m、终点约 (-1.008, 0.938) m、yaw 顺时针累计约 -244°；说明底盘在较大指令下可动，但两箱从未进入传送带足迹（flags&2）或放置（flags&4），官方 base_arrivals=0、place=0；两箱在瞬态 lifted 外保持桌面支撑，最终仍在桌面。",
+    "round10 act40_28 配置核对：模型由 round9 的 act10 模型完整复制；config.json 仅 n_action_steps 10→40（chunk_size 100 不变），与原版 100k 相比仅 100→40；权重 SHA-256 6f25516e…c969b，归一化统计及 processor 文件一致。仿真环境、初始化、650 步上限、计分规则与底盘死区未改，未重训、未提交官网。",
+    "round10 act40_28 seed 28 有效计分（r10act40_28，finish_reason=reset，valid_rounds=1）：总分 0（grasp 10 + base_arrivals 0 + place 0 - time_penalty 20.0，原始 -10 截断为 0；over_sec 33.746 s）；循环 9.197 Hz（649/70.570 s），平均单步 0.1086 s，平均推理 13.48 ms；相机回合内约 3.42 Hz（图像龄 0.287 s）；底盘水平位移 0.0369 m，底盘到达 0。",
+    "round10 act40_28 双手闭手：命令首次越阈均在 +3.505 s（q=0.2308），反馈首次越阈均在 +3.630 s（q=0.1873），首个脉冲峰值 0.6349/0.5789，后续最高 0.6450/0.6451；反馈滞后命令 0.125 s，左右对称。与 round9（n_action_steps=10 手全程未闭合）不同，n_action_steps=40 执行到了闭手阶段。",
+    "round10 act40_28 抬箱核对（无持续离桌证据）：box1 最大抬升 +0.53 mm，state_box_1 在 +23.1264–23.1602 s 出现 lifted 标志 34 ms，计分器据此给出 grasp 10；state_held1 全程 false。box2 最大抬升 +50.8 mm（+23.170 s），>5 mm 持续 0.416 s，随后落回桌面并永久平移约 48.5 mm；state_box_2 从未 lifted；state_held2 仅 +11.81–12.01 s 短暂 true（合计 0.128 s，与隆起不重合）。结论：即使触发 lifted 也无持续离桌证据，grasp 10 不代表真实搬运成功；base_arrivals 0、place 0。",
     "round10 act40_28 分析图（公开小图）：[闭手命令/反馈与箱体高度](figures/fig_act40_28_hand_box.png)。",
     "round8 三局（seed 28，均为有效计分回合）：orig28、rad100_28、rad10_28 总分均为 0，base_arrivals 与 place 均为 0；无有效正分，因此未做 seed 28–32 配对验证，也未提交比赛官网。",
     "round9 act10_28：相对 orig28 仅修改 config.json 的 n_action_steps 100→10（权重与归一化统计不变，权重 SHA-256 与交接一致）；seed 28 为有效计分回合，总分 0（grasp 0、base_arrivals 0、place 0、time_penalty -20.0、over_sec 26.833 s，650 步）。",
-    "round9 act10_28 闭手步号（离线重建完整 100 步，已用实录前 10 步校验 65/65 块：base 最大误差 1.0e-6 m/s、手裁剪后最大误差 5.8e-11；0 块仅近似、0 块无法复算）：按项目 SG100 判据（joint0，ratio 0.1，阈值 q>0.157，部署后处理同单位），65 块左右手首次到达闭手阈值均在第 22–36 步（chunk 0–5 为 36,35,30,26,23,23；chunk 6–64 全为 22，L/R 完全一致）；前 10 步达到 0/65，仅第 11–100 步达到 65/65，整块未达到 0/65，即 130/130 手-块全部落在第 10 步之后。结论：每 10 步重规划、只下发每块前 10 步（约 1.07 s），稳定截掉了约第 22 步（约 2.2 s）才开始的闭手阶段。",
-    "round9 act10_28 底盘失配层：冻结后 /cmd_vel 仍有 0.045–0.063 m/s 小速度脉冲（61 个），Ruckig 参考仍非零，但 MPC 输出 /humanoid_wheel/optimizedInput_mrt 在 humanoidController_wheel_wbc.cpp:1264–1266 的逐轴硬死区（|vx|,|vy|<0.05 m/s、|wz|<0.05 rad/s → 0）之后仅剩 0.01288 m（1.12%）；最早与运动意图分叉的层是 MPC 输出层 optimizedInput_mrt，而非 /cmd_vel、Ruckig 参考或底盘接触；61 个脉冲中 59 个被死区归零，2 个越 0.05 的脉冲兑现合计 6.98 mm。",
+    "round9 act10_28 闭手步号（离线重建完整 100 步，已用实录前 10 步校验 65/65 块：base 最大误差 1.0e-6 m/s、手裁剪后最大误差 5.8e-11）：按项目 SG100 判据（joint0，ratio 0.1，阈值 q>0.157），65 块左右手首次到达闭手阈值均在第 22–36 步；前 10 步达到 0/65，仅第 11–100 步达到 65/65，即每 10 步重规划、只下发每块前 10 步会截掉约第 22 步开始的闭手阶段。",
+    "round9 act10_28 底盘失配层：冻结后 /cmd_vel 仍有 0.045–0.063 m/s 小速度脉冲（61 个），Ruckig 参考仍非零，但 MPC 输出 /humanoid_wheel/optimizedInput_mrt 在轮式 WBC 实现的逐轴硬死区（|vx|,|vy|<0.05 m/s、|wz|<0.05 rad/s → 0）之后仅剩 0.01288 m（1.12%）；最早与运动意图分叉的层是 MPC 输出层；61 个脉冲中 59 个被死区归零，2 个越 0.05 的脉冲兑现合计 6.98 mm。",
     "round9 act10_28 分析图（公开小图）：[闭手首次到达步号](figures/fig_hand_close_steps.png)；[底盘逐层全回合对照](figures/fig_base_overview.png)；[冻结后越阈值与归零脉冲对照](figures/fig_base_zoom_freeze.png)。",
     "round8 orig28 实录分析：/cmd_vel 为体坐标，活跃底盘指令集中在 chunk 起点短脉冲（约 30.8 s 活跃）；指令积分远大于实际位移；箱体从未真正抬离桌面（grasp 20 来自瞬态 lifted 标志）；相机回合内约 3 Hz；ACT 动作队列约每 100 步才更新一次观测。",
     "round9 act10_28 中“把 n_action_steps 缩短到 10 就能让手更早闭合”的预期被该局结果证伪（手全程未闭合）；round10 将 n_action_steps 增至 40 后闭手阶段被执行，验证了执行步数截断这一方向。"
   ],
   "hypotheses_under_test": [
-    "假设 E（待验证）：n_action_steps=40 下双手已能闭合并持续动作，但未能真正夹住/抬起箱体（box1 仅 34 ms lifted 标志、box2 仅 0.48 s 高度瞬态且无 held）；可能原因包括手部接近位置/姿态或指面接触不对，需后续遥测/接触分析验证。",
-    "假设 D（待验证）：若小速度脉冲能越过 MPC 输出 0.05 硬死区（提高脉冲幅度/持续时间或调整死区相关部署参数），底盘位移可恢复；本轮保持死区参数未验证。"
+    "假设 E（部分验证/待进一步验证）：弧度统计 + n_action_steps=40 下双手已持续闭合（最大 1.37 rad），但箱体仅出现 <0.8 mm 中心升高与瞬态 lifted 标志，无稳定抬箱；手腕端全程高出箱中心约 0.18 m 且未形成双手夹持同一箱，提示手部接近位置/姿态或抓取接触仍是主要问题，需后续遥测/接触分析验证。",
+    "假设 D（待验证）：若小速度脉冲能越过 MPC 输出 0.05 硬死区（提高脉冲幅度/持续时间或调整死区相关部署参数），底盘位移可恢复；本轮保持死区参数未验证。rad40_28 中较大底盘指令下实际行驶 2.69 m，说明死区只阻挡小速度脉冲，不是所有底盘运动。"
   ],
   "blockers": [
-    "尚无任何有效正分回合（round10 act40_28 总分 0，仅有瞬态 lifted 带来的 grasp 10）；按交接约定，正分前不做 seed 28–32 配对验证、不提交比赛官网。",
-    "round10 仅完成 seed 28 单回合；box1 lifted 标志的触发条件与 box2 高度瞬态的物理原因缺少接触力/抓取力遥测，头部相机画面中箱体不清晰，无法从录像直接判定箱体接触细节。",
-    "本轮约束：不重训、底盘死区保持现有参数、不提交官网；进一步仿真修复实验需用户确认。"
+    "尚无任何有效正分回合（rad40_28 与 act40_28 总分均为 0；rad40 仅瞬态 lifted 得 grasp 10，无稳定抬箱）；按交接约定，正分前不做 seed 28–32 配对验证、不提交比赛官网。",
+    "现有遥测缺少箱体姿态/四元数、碰撞几何与接触力，无法还原瞬态 lifted 时的倾斜或接触细节；rad40_28 对照回合的相机帧与 recorder CSV 因启动脚本路径问题缺失（monitor/sg/rosbag 保留）。",
+    "本轮约束：不重训、底盘死区保持现有参数、不提交官网；进一步仿真实验需用户确认。"
   ],
   "next_steps": [
-    "round10 act40_28 结果、分析 CSV/结论/小图/视频已落盘到本机 round10 分析目录（不发布原始数据、日志、录像或权重）。",
-    "等待用户决定下一步排查/实验方向（例如闭手后的手部姿态与箱体接触、lifted 标志触发条件），均需新仿真回合且需用户确认。",
+    "Issue #2 产物（计时拆分、rad40 对照分析、计时验证、汇总 CSV）已落盘本机；原始日志、录像、ROS bag 与权重不公开。",
+    "等待用户决定下一步排查/实验方向（例如手部接近位姿与箱体接触、补充箱体姿态/接触遥测），均需新仿真回合且需用户确认。",
     "在有有效正分回合前，不做 seed 28–32 配对验证，不向比赛官网提交。"
   ],
   "current_task": {
-    "id": "round10-act40_28-seed28",
-    "title": "round10 act40_28：复制 round9 act10 模型配置，仅将 config.json 的 n_action_steps 10→40，用原版权重/归一化统计跑 seed 28 单回合有效评测，并核对闭手命令/反馈与真实抬箱证据",
-    "status": "已完成",
+    "id": "issue2-timing-rad40-seed28",
+    "title": "Issue #2：拆解 45 s 计分时长来源，核实计分时钟/扣分封顶/结算点，并以 seed 28 单变量对照 rad40_28 验证弧度统计下 ACT 40 步的闭手与稳定抬箱",
+    "status": "已完成（有效结果、计时拆分与阻塞已同步；rad40_28 未取得有效正分）",
     "steps": [
-      "读取 round9 act10_28 的脚本、模型配置、权重与结果结构，确定可复用流程 — 完成",
-      "创建候选 r10_act40：完整复制 r9 act10 模型目录，仅将 config.json n_action_steps 10→40，核对配置差异与权重 SHA-256 — 完成（仅 1 处差异；权重 SHA-256 一致；其余文件逐字节一致）",
-      "核对仿真环境/容器状态，按 round9 相同环境、初始化、650 步上限与计分规则启动 seed 28 单回合 — 完成（有效计分回合，finish_reason=reset，valid_rounds=1，init failed_attempts=0）",
-      "监控并保存日志、帧/录像与结果 — 完成（原始日志/CSV/帧保存在 Windows 本机；已生成 cam_h 录像与关键窗口 3 路视频）",
-      "分析左右手首次闭手命令/实际关节反馈、箱体高度轨迹/离桌持续时间/held/lifted、分项与频率 — 完成",
-      "将经检查的汇总数据写入 progress/windows 的 handoff/windows/STATUS.md 并推送 — 完成（提交 fbd1590620526fbdd13ac55b4a4696465e0377d9）",
-      "推送完成后把提交链接回填到 GitHub issue #1 — 完成（issue #1 评论已回填）"
+      "读取公开仓库最新 issue 与 handoff 材料，确认 issue #2 原文与约束 — 完成",
+      "核对计分器源码与现有 round10 日志：核实 45 s 预算、每秒 1 分/封顶 20 分、计分起点与 reset 结算点，并对齐 /simulator/start、首步、末步、结算与 reset 时间 — 完成（78.746 s = 0.307 + 70.570 + 7.869；8.176 s 主要来自清理块 7.218 s 与 R3GC 0.550 s，录像编码未开启）",
+      "仅在证实清理占时后，将清理/GC/policy.reset 移到官方结算之后，保留计分与正常结算流程，并单独运行计时验证回合 — 完成（rad40_28_timingfix 官方计分 70.945 s，较对照少 5.558 s；官方结算早于 R3GC 约 6.15 s；未混入 rad40 对照）",
+      "创建并校验 seed 28 单变量对照模型 rad40：仅把 SG100 手部统计替换为弧度版，n_action_steps=40，权重不变 — 完成（权重 SHA-256 6f25516e…c969b 不变；统计 SHA-256 51dfdf92…a4e0a；仅手指通道 ×1.570，其余差 0）",
+      "运行 rad40_28 有效回合并保存遥测/日志/结果，分析闭手、箱高、held/lifted 重合、稳定抬箱、底盘与官方分项 — 完成（有效计分，总分 0，无稳定抬箱）",
+      "落盘汇总 CSV、计时拆分/对照分析文档，更新 progress/windows 进度页并推送 — 完成",
+      "把进度提交链接与脱敏汇总回填到 GitHub issue #2 — 完成"
     ],
-    "next_immediate": "本轮已完成；等待用户决定下一步排查/实验方向"
+    "next_immediate": "本轮已完成；rad40 仍未取得有效正分，等待用户决定下一步方向"
   }
 }
