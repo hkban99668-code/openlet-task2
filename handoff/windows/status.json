@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at_beijing": "2026-12-29 16:43:36 +08:00",
+  "generated_at_beijing": "2026-12-29 18:14:09 +08:00",
   "source": "landed results under results/round*/summary.csv and results/round*/<tag>/average.json + local curated session notes; no process state inspected",
   "latest_valid": {
     "round": "round12",
@@ -252,6 +252,31 @@
       "uses_simulator_pose_switch": true,
       "change": "DIAGNOSTIC ONLY (simulator-pose switch): same r11_rad40 ACT clean 100k + SG100 radian stats + n_action_steps=40 + round12 env/timing/observation; only hand channels [7,8,10,11,13,15,16]/[25,26,28,29,31,33,34] delayed to approach shape until both wrists in verified box2 grasp window; arms/base untouched; NOT a submittable policy score",
       "note": "diagnostic (sim-state switch), not submittable; trigger step81 wall_rel9.4279 after 11 override steps 7.7849-8.7839; wrists continuously in window 8.788-9.795 (1.007s); first close fingertips 14.5-17.3cm above rim, trigger fingertips at rim level; held2 0.144s/13 pulses max31.4ms (r12 0.0546s/3/25.6ms) still fragmented; box2 trigger window dz<=0.017mm dxy<=0.04mm; second dip 13.2-13.9 full flexion slid box2 12.07mm/1.733deg with max dz +0.286mm; box1 max dz +0.041mm; no lifted bit, stable lift >=5mm >=0.5s none; classification: hold slightly improved but no sustained grasp and no lift"
+    },
+    {
+      "round": "round14",
+      "round_num": 14,
+      "tag": "rad40_28_r14",
+      "experiment_id": "R14-rad40_28_r14",
+      "model_version": "ACT-clean-100k + SG100 弧度缩放统计（n_action_steps=40；第 14 轮诊断：模拟器位姿窗口触发后切示范完全闭手形并保持 0.8 s 模拟时间，仅替换手指通道，单列为诊断、不计入可提交策略成绩）",
+      "seed": "28",
+      "valid_rounds": 1,
+      "status": "诊断（模拟器位姿开关，不计入可提交策略成绩）",
+      "finish_reason": "reset",
+      "total": "0",
+      "grasp": "20",
+      "base_arrivals": "0",
+      "place": "0",
+      "time_penalty": "-20",
+      "over_sec": "23.088",
+      "loop_hz": "9.63",
+      "infer_mean_ms": "21.9",
+      "cam_hz_recorded": "3.55",
+      "cam_age_mean_s": "0.281",
+      "diagnostic": true,
+      "uses_simulator_pose_switch": true,
+      "change": "DIAGNOSTIC ONLY (simulator-pose switch): same r11_rad40 ACT clean 100k + SG100 radian stats + n_action_steps=40 + seed 28 + round13 env/timing/observation; only r13 covered finger channels [7,8,10,11,13,15,16]/[25,26,28,29,31,33,34]; when both wrists enter verified box_2 grasp window -> verified demo full-close hand shape (1.3376,-0.6369,0,0,0.6369,0,0.6369,0,1.9108,0.6369,0) held 0.8 s sim time then return to model; arms/base/raise untouched; NOT a submittable policy score",
+      "note": "diagnostic (sim-state switch), not submittable; trigger step81 wr8.8635 (FULL steps 81-92, release step93 hold_elapsed_sim 0.8080); feedback full-close target REACHED and held 0.782 s continuous (L0/R0 1.342, L3/R3 0.0); held2 0.2996 s/17 pulses/longest 0.085 s (r13 0.1441/13/0.0314; r12 0.0546/3/0.0256) still fragmented; box2 micro-lift +6.92 mm gate (observer peak +7.68 mm), dz>=5 mm only 0.064 s, pz>0.6 max 0.2242 s, yaw -5.43 deg, slide 23.2 mm -> no >=5 mm >=0.5 s lift; model raised arms +0.167 m during FULL_HOLD (wrists left window after step 85); box1 bumped 44 mm (score1 lifted pulses 0.0588 s); official score 0 = grasp 20 (both boxes ever_lifted via sub-second lifted pulses) - 20 time_penalty, over_sec 23.088; observer pose streams lag gate 0.2-0.47 s (timing gap); right hand: no opposing finger pair across box_2 -y wall at matched x/z, little/middle extend into box_1 wall region; uncertainty recorded (wrists left contact zone, no contact interface) -> right-hand position priority suspect, not proven; not trigger/feedback failure"
     }
   ],
   "diagnostic_runs": [
@@ -279,6 +304,31 @@
       "uses_simulator_pose_switch": true,
       "change": "DIAGNOSTIC ONLY (simulator-pose switch): same r11_rad40 ACT clean 100k + SG100 radian stats + n_action_steps=40 + round12 env/timing/observation; only hand channels [7,8,10,11,13,15,16]/[25,26,28,29,31,33,34] delayed to approach shape until both wrists in verified box2 grasp window; arms/base untouched; NOT a submittable policy score",
       "note": "diagnostic (sim-state switch), not submittable; trigger step81 wall_rel9.4279 after 11 override steps 7.7849-8.7839; wrists continuously in window 8.788-9.795 (1.007s); first close fingertips 14.5-17.3cm above rim, trigger fingertips at rim level; held2 0.144s/13 pulses max31.4ms (r12 0.0546s/3/25.6ms) still fragmented; box2 trigger window dz<=0.017mm dxy<=0.04mm; second dip 13.2-13.9 full flexion slid box2 12.07mm/1.733deg with max dz +0.286mm; box1 max dz +0.041mm; no lifted bit, stable lift >=5mm >=0.5s none; classification: hold slightly improved but no sustained grasp and no lift"
+    },
+    {
+      "round": "round14",
+      "round_num": 14,
+      "tag": "rad40_28_r14",
+      "experiment_id": "R14-rad40_28_r14",
+      "model_version": "ACT-clean-100k + SG100 弧度缩放统计（n_action_steps=40；第 14 轮诊断：模拟器位姿窗口触发后切示范完全闭手形并保持 0.8 s 模拟时间，仅替换手指通道，单列为诊断、不计入可提交策略成绩）",
+      "seed": "28",
+      "valid_rounds": 1,
+      "status": "诊断（模拟器位姿开关，不计入可提交策略成绩）",
+      "finish_reason": "reset",
+      "total": "0",
+      "grasp": "20",
+      "base_arrivals": "0",
+      "place": "0",
+      "time_penalty": "-20",
+      "over_sec": "23.088",
+      "loop_hz": "9.63",
+      "infer_mean_ms": "21.9",
+      "cam_hz_recorded": "3.55",
+      "cam_age_mean_s": "0.281",
+      "diagnostic": true,
+      "uses_simulator_pose_switch": true,
+      "change": "DIAGNOSTIC ONLY (simulator-pose switch): same r11_rad40 ACT clean 100k + SG100 radian stats + n_action_steps=40 + seed 28 + round13 env/timing/observation; only r13 covered finger channels [7,8,10,11,13,15,16]/[25,26,28,29,31,33,34]; when both wrists enter verified box_2 grasp window -> verified demo full-close hand shape (1.3376,-0.6369,0,0,0.6369,0,0.6369,0,1.9108,0.6369,0) held 0.8 s sim time then return to model; arms/base/raise untouched; NOT a submittable policy score",
+      "note": "diagnostic (sim-state switch), not submittable; trigger step81 wr8.8635 (FULL steps 81-92, release step93 hold_elapsed_sim 0.8080); feedback full-close target REACHED and held 0.782 s continuous (L0/R0 1.342, L3/R3 0.0); held2 0.2996 s/17 pulses/longest 0.085 s (r13 0.1441/13/0.0314; r12 0.0546/3/0.0256) still fragmented; box2 micro-lift +6.92 mm gate (observer peak +7.68 mm), dz>=5 mm only 0.064 s, pz>0.6 max 0.2242 s, yaw -5.43 deg, slide 23.2 mm -> no >=5 mm >=0.5 s lift; model raised arms +0.167 m during FULL_HOLD (wrists left window after step 85); box1 bumped 44 mm (score1 lifted pulses 0.0588 s); official score 0 = grasp 20 (both boxes ever_lifted via sub-second lifted pulses) - 20 time_penalty, over_sec 23.088; observer pose streams lag gate 0.2-0.47 s (timing gap); right hand: no opposing finger pair across box_2 -y wall at matched x/z, little/middle extend into box_1 wall region; uncertainty recorded (wrists left contact zone, no contact interface) -> right-hand position priority suspect, not proven; not trigger/feedback failure"
     }
   ],
   "invalid_episodes": [
@@ -293,6 +343,21 @@
     }
   ],
   "verified_conclusions": [
+    "Issue #5 round14 rad40_28_r14（seed 28，诊断性质：使用模拟器位姿开关，单列为使用模拟器状态的诊断，不计入可提交策略成绩）：模型 r11_rad40 ACT clean 100k（权重 SHA-256 6f25516e…c969b）+ SG100 弧度统计 + n_action_steps=40 + 第 13 轮环境/计时/观测；官方计分、650 步上限、原底盘死区未改；有效计分 valid_rounds=1、finish_reason=reset、650 步；官方流程总分 0（grasp 20、base_arrivals 0、place 0、time_penalty -20.0、over_sec 23.088）→ 计分 68.088 s；循环 650 步均 0.10376 s（9.63 Hz），推理均值 21.94 ms（最大 720.2 ms），env step 均值 81.82 ms；hand_cmd 9.67 Hz、三路相机回合内 3.55 Hz（各 237 帧）、位姿话题约 393 Hz、eef_fk 回合内 30.02 Hz、hand_state 回合内 433 Hz；R3GC 清理 4.349 s 保留在结算后。",
+    "Issue #5 round14 诊断开关与触发：相对第 13 轮唯一改动为窗口触发后把第 13 轮已覆盖的 7 个手指通道/手（左手动作索引 7,8,10,11,13,15,16；右手 25,26,28,29,31,33,34）切到经校验的示范完全闭合手形 [1.3376,-0.6369,0,0,0.6369,0,0.6369,0,1.9108,0.6369,0]，在关节限位内保持 0.8 s 模拟时间后交回原模型；手臂/底盘与模型输出差 max_abs_arm_diff=0.0、max_abs_base_diff=0.0。状态机：首次闭手脉冲（步 37，4.0785 s，q_model 0.5117）→ 武装（步 41，4.7085 s）→ 步 71（7.4795 s）起以示范接近手形 q=0.64 钳制共 10 步（步 71–80，7.4795–8.3715 s，11 个手指通道全改）→ 双腕进入 box2 夹持窗（目标 L(-0.195,+0.100,+0.213)、R(-0.190,-0.305,+0.220)，半径 0.06 m，箱沿 z=0.12 m）于步 81（8.8635 s，sim 1798538007.2394）触发 FULL_HOLD，dL=0.00534、dR=0.01871 m，L_loc(-0.1925,+0.1013,+0.2175)、R_loc(-0.1899,-0.2872,+0.2259)，q_cmd=0.6369（L0/R0=1.3376、L3/R3=0.0，改动 idx 0|1|3|4|6|8|9），持续 12 步到步 92（9.8825 s）→ 步 93（9.9865 s）释放交回模型，hold_elapsed_sim=0.8080 s；全程覆盖 22 步，位姿最大年龄 8.5 ms；未出现 not_triggered。",
+    "Issue #5 round14 反馈目标：门控不订阅反馈，由观测 hand_state（约 433 Hz，时间戳与门控步墙钟对齐，hand_cmd 行在门控步墙钟 +0.005–0.020 s 出现）核对；基线/接近手形 L0/R0≈0.647、L3/R3≈-0.640；L0>=1 首次 9.061 s、R0>=1 首次 9.204 s、L3/R3>=-0.35 首次 9.052 s；目标条件（L0/R0>=1.00 且 L3/R3>=-0.35）在 9.2038–9.9861 s 连续 0.7823 s（341 个采样）成立，最大 L0/R0=1.342、L3/R3=0.000，与释放步 9.9865 s 吻合；反馈确实达到并保持完全闭合目标，不标记未触发/反馈未达目标（但关节反馈闭合不等于接触力）。",
+    "Issue #5 round14 双腕窗口：门控日志（10 Hz，仅策略步）FULL 期间双腕同时在 0.06 m 窗内仅步 81–85（8.8635–9.1885 s）；步 86 起已出窗（dL/dR=0.0951/0.1015 m），FULL 仍持续到步 92（dL/dR=0.1751/0.1651 m）。按墙钟 FULL 保持 8.8635–9.9865 共 1.123 s（sim 0.808 s）：窗内仅前 0.325 s 墙钟（约 0.23 s 模拟时间），其后约 0.80 s 墙钟（约 0.57 s 模拟时间）腕在窗外。观测 400 Hz 腕位（墙钟）双腕同时在窗段为 8.5725–9.4000 s（0.8275 s）与 13.1525–13.6925 s（0.540 s）；全程双腕在窗的步还有第二次下探的 121–124（13.1275–13.3505 s）。",
+    "Issue #5 round14 指尖几何（FK+观测腕位平移修正，box2 局部系；托盘 0.64x0.44x0.12 m，箱沿 z=0.12，内腔 |x|<=0.30/|y|<=0.20，外廓 |x|<=0.32/|y|<=0.22；FK 修正 0.08–0.18 m，位置不确定度约 1–2 cm）：左手 8.843 s 腕(-0.197,+0.101,+0.221)，指尖 z 相对箱沿 -18…+2 mm，拇指/食指/中指在箱内 +y 侧、小指(+0.241)在外廓外 21 mm；9.21 s 指尖 -34…-3 mm、3/4 在箱内；9.376 s -11…+68 mm；13.345 s（第二次下探）-26…-15 mm、4/4 在箱内。右手 8.843 s 腕(-0.193,-0.288,+0.223)，拇指(-0.065,-0.192)贴 -y 内壁、食指 25 mm 外、中指 122 mm 外、小指 206 mm 外；9.21 s 拇指在 -y 内壁/壁厚、食指 36 mm、中指 72 mm、小指 170 mm 在外（0/4 在箱内）；9.376 s 拇指在箱内(+40 mm)而食指外 21 mm、中指 53 mm、小指 158 mm；拇指与食指沿 x 相差约 6 cm、z 相差 4–8 cm，未在同一壁面点形成内外对捏。",
+    "Issue #5 round14 右手与 box_1：右手小指指尖世界坐标 y=-0.195(8.843)、-0.159(9.21)、-0.152(9.376)、-0.170(9.51)、-0.167(13.345)、-0.224(13.78)、-0.243(14.109)，x≈0.53–0.64；box_1（蓝色托盘）起始 (0.75,-0.3843,0.60)，+y 壁外/内表面 y=-0.1643/-0.1843（x 0.43–1.07，箱沿 z=0.72）。8.843、13.345、13.78 s 小指指尖位于 box_1 +y 壁体内/紧邻（±1–2 cm），13.345 s 中指距 box_1 壁 2.8 cm；与 box_1 被顶动 44 mm、偏转 +3.275°、score1 lifted 脉冲 13.3467–13.4313 s（0.0588 s）在几何/时间上一致（右手部分手指着力点落在 box_1 一侧而非 box_2 的对侧壁），但 flags 无 header、无接触力/接触点接口，记不确定。",
+    "Issue #5 round14 持握标志：held2（box_2 双手持握 AND 标志）共 17 个脉冲全部在 8.6470–9.1599 s，总时长 0.2996 s、最长单脉冲 0.0850 s（9.0622–9.1472），无 >=0.1 s 连续、无 >=0.5 s；9.160 s 后（含释放后）再无 held2。对比第 13 轮 0.1441 s/13 脉冲/最长 0.0314 s、第 12 轮 0.0546 s/3 脉冲/最长 0.0256 s：总时长为 r13 的 2.1 倍（r12 的 5.5 倍），最长脉冲为 r13 的 2.7 倍（r12 的 3.3 倍），仍为碎片化短脉冲，未形成持续夹持。held1（box_1）本轮首次为真：4 个脉冲 50.9456–51.1314 s，总 0.1274 s、最长 0.0671 s；51.01 s 几何显示双手在 box_1 区域，但接触力/点不可证，记不确定。",
+    "Issue #5 round14 lifted 位与官方 grasp=20：基线 8 之外，score2 出现 3 个 lifted=1 脉冲 9.0680–9.2460 s（总 0.1256 s），score1 出现 2 个 lifted=1 脉冲 13.3467–13.4313 s（总 0.0588 s）；两箱各因 ever_lifted 各得 10 分 → grasp=20，时间惩罚 -20.0（封顶）使总分仍为 0；这些分来自亚 0.2 s 的微抬/碰撞位脉冲，不是持续抬箱。",
+    "Issue #5 round14 箱体运动：box_2 门控真时间步 84（9.0845 s）z=0.60089(+0.89 mm)、步 85（9.1885 s）z=0.60692(+6.92 mm)、xy(0.7619,0.2208)、qz=-0.0270、步 86（9.2985 s）z=0.59952 回落、xy(0.7682,0.2203)、qz=-0.0383；步 125–126（13.4515–13.5485 s，第二次下探）到终态 (0.77254,0.22612,0.59997)、qz=-0.0474。观测 box_2 峰值 pz=0.607656（+7.683 mm）@9.3788 s，最大水平 21.43 mm（第一次）/23.21 mm（终态）、dyaw -4.379°→-5.434°；pz>0.600 连续段 9.2164–9.4406（0.2242 s），>=5 mm 连续段仅 9.356–9.420（0.064 s），>=1 mm 段 0.0258 s 与 0.1198 s。box_1 观测运动 13.562–13.800 s：终态 dx +7.8 mm、dy -44.2 mm、dyaw +3.275°、最大 dz +0.81 mm。稳定抬箱判据（>=5 mm 且 >=0.5 s）两箱均不满足；same-stream 时长不受位姿滞后影响。",
+    "Issue #5 round14 持握与抬升重合：观测墙钟内 held2 止于 9.1599 s、box_2 pz>0.600 起于 9.2164 s（无重合）；按观测盒位姿流相对门控滞后约 0.20 s 校正到门控真时间（抬升≈9.08–9.30 s）后，held2 仅在抬升起始 ≈9.08–9.16 s 重合 <=0.08 s；门控步 85（+6.92 mm）时 held2 已灭，步 86 回落时无 held2。",
+    "Issue #5 round14 模型抬升动作：FULL_HOLD 期间模型中抬臂/回撤——门控步 81→92 双腕箱局部 z 由 0.2175/0.2259 升至 0.3838/0.3831（+0.167 m）；步 86 起腕出窗，FULL 仍继续 6 步到步 92（9.8825 s），释放 9.9865 s；箱的 +6.9 mm 微抬出现在步 84–85（腕仍在窗内、手指处于完全闭合反馈中），随后被中抬臂拉离并回落。即闭手+腕在窗内同时成立只有约 0.23 s 模拟时间，箱在此期间被带起约 7 mm、拖移 21 mm/偏转 -4.4° 后回落，不存在“腕一直贴住却完全不能持握”的 0.8 s 窗口。第二次下探（模型自闭合 q≈0.72–0.81，步 121–124 腕在窗内）无 held2，只把 box_2 拖至 23.2 mm/-5.43°。",
+    "Issue #5 round14 对时缺口：门控日志墙钟打点、位姿年龄最大 8.5 ms 作基准；观测位姿流 t_wall 为回调墙钟、header 为仿真钟（偏移约 -32.4 s，速率约 0.6685x 墙钟）；同墙钟下门控步 84 box_z 0.600890 vs 观测 0.599964、步 85 0.606920 vs 0.599946、步 126 终态 (0.77254,0.22612) 观测到 14.020 s 才到达；最小二乘滞后：全段 0.224 s（RMSE 0.00029 m）、抬升段 0.204 s（7.5e-5 m）、第二次下探 0.37 s、终态约 0.47 s（解释为观测记录进程积压）；腕位流滞后约 0.11 s；flags 流无 header（t_sim 为墙钟估计）但与门控真时间对齐（score2 lifted 9.068–9.246 对门控步 84–86，score1 lifted 13.347–13.431 对门控步 125–126 与 box_1 运动）；相机 t_recv-hdr 中位 0.263 s 且画面内容另滞后约 0.3 s，仅作定性。跨流亚 0.2 s 重合不可精判，均在报告中双口径并标注不确定度。",
+    "Issue #5 round14 分类（按 Issue #5 第 3 条）：(1) 触发与反馈目标均达成，非未触发/反馈未达；(2) 持握明显变长（0.300 s vs r13 0.144 s、r12 0.055 s；最长 0.085 s vs 0.031/0.026 s），仅部分支持原先“保持不足”，仍无 >=0.1 s 连续持握；(3) 持握改善但未持续抬起，单列模型有抬臂回撤动作（+0.167 m，步 86 起离窗），两箱 lifted 位与 grasp=20 来自亚 0.2 s 微抬/拖拽；(4) 右手在保持期几何上未形成 box_2 -y 壁同点对侧接触（拇指/食指不同 x/z，中/小指伸至 box_1 +y 壁区），但按规则记录不确定（腕后半段离窗、无接触接口、FK 1–2 cm、对时缺口 0.2–0.47 s）——右手接触位置为下一轮优先验证项，不能仅凭本局 0 分断定；(5) 本局为诊断，不计入可提交策略成绩，latest_valid 仍为第 12 轮（0 分）。",
+    "Issue #5 约束遵守：模拟器位姿开关结果单列为诊断、不计入可提交策略成绩；官方计分/650 步上限/底盘死区/仿真镜像未改；未重训、未扩种子、未提交比赛官网；官方评测脚本已恢复并核对 SHA-256；公开汇总已脱敏（无本机路径、凭据、原始录像/权重）。",
+    "Issue #5 接触接口缺项（沿用）：arm_collision/info 无发布者；无单手/单箱接触标志与身份（仅双手任意 geom 接触力 f0>0 的 AND 锁存位）；无接触点/geom/接触力；无箱-桌支撑力（仅 scoring_state table_support 位）；无单指力（仅腕部 FT，含重力/臂负载）。",
     "Issue #4 round13 rad40_28_r13（seed 28，诊断性质：使用模拟器位姿开关，单列为使用模拟器状态的诊断，不计入可提交策略成绩）：模型 r11_rad40 ACT clean 100k（权重 SHA-256 6f25516e…c969b）+ SG100 弧度统计 + n_action_steps=40 + 第 12 轮环境/计时/观测；官方流程、650 步上限、底盘死区未改；有效计分 valid_rounds=1、finish_reason=reset、650 步；官方流程总分 0（grasp 0、base_arrivals 0、place 0、time_penalty -20.0、over_sec 26.666）→ 计分 71.666 s；循环 650 步均 0.109342 s（9.145 Hz），推理均值 27.69 ms（最大 858.5 ms），env step 均值 81.65 ms；hand_cmd 9.20 Hz、三路相机回合内 3.30 Hz（各 233 帧）、位姿话题约 400 Hz、eef_fk 回合内 30.02 Hz、hand_state 回合内 436 Hz；R3GC 清理 2.967 s 保留在结算后。",
     "Issue #4 round13 诊断开关与触发：仅替换左手动作索引 [7,8,10,11,13,15,16]、右手 [25,26,28,29,31,33,34]（每手 7 个手指通道 0,1,3,4,6,8,9）；手臂/底盘与模型输出差 max_abs_arm_diff=0.0、max_abs_base_diff=0.0。状态机：首次闭手脉冲 q>=0.50（步 38，4.3469 s）→ 回落 q<0.15 武装（步 41，4.9569 s）→ 模型再次请求闭合时进入保持（步 70，7.7849 s），以示范接近手形 q=0.64 钳制步 70–80 共 11 个策略步（7.7849–8.7839 s；每手 77 个通道值、合计 154）；双腕在 box2 局部距目标（左 (-0.195,+0.100,+0.213)、右 (-0.190,-0.305,+0.220)，半径 0.06 m，箱沿 z=0.12 m）均 <=0.06 m 时于步 81（9.4279 s）触发并闩锁，dL=0.0242 m、dR=0.0444 m，位姿最大时延 0.0082 s；未出现 not_triggered。",
     "Issue #4 round13 触发时序细节：400 Hz 观测显示双腕连续同时在窗为墙钟 8.788–9.795 s（1.007 s）；步 80 时双腕距目标 L=0.0609/R=0.0601 m 略超半径，步 80→81 间因一次 0.8585 s 推理停顿间隔 0.643 s，故开关在步 81（9.4279 s）才判定触发；窗内触发前已有两次短 held2 脉冲（8.979–8.9825、9.0027–9.0052）。",
@@ -340,33 +405,36 @@
     "round9 act10_28 中“把 n_action_steps 缩短到 10 就能让手更早闭合”的预期被该局结果证伪（手全程未闭合）；round10 将 n_action_steps 增至 40 后闭手阶段被执行，验证了执行步数截断这一方向。"
   ],
   "hypotheses_under_test": [
-    "假设 E 更新（第 13 轮诊断）：过早完全闭手不是唯一阻塞。延后闭手至双腕进入夹持位窗口后，首次指尖高度问题消除（14.5–17.3 cm 高空闭手→触发时箱沿高度），held2 总时长 0.055→0.144 s，但仍未持续夹持（最长 31.4 ms）、箱体无抬升（box2 最大 dz +0.286 mm，无 lifted 位）；触发后模型仅部分闭合 q≈0.688 并 0.27 s 内抬臂，完全屈曲出现在 13.2–13.9 s 第二次下探并仅侧推箱 12.07 mm。下一步瓶颈为触发后闭手保持/抬升时序与右手夹持几何，需策略或训练数据层面改动，本轮按约束未做。",
-    "假设 D（待验证）：若小速度脉冲能越过 MPC 输出 0.05 硬死区（提高脉冲幅度/持续时间或调整死区相关部署参数），底盘位移可恢复；本轮保持死区参数未验证。round13 底盘路径 2.245 m、终点 (-1.314,0.785) m、yaw -195.5°，官方 base_arrivals 仍为 0。"
+    "假设 F 更新（第 14 轮诊断）：完全闭合手形保持 0.8 s 模拟时间使 held2 总时长由 0.144 s 增至 0.300 s、最长 31.4→85.0 ms，部分支持“保持不足”；但模型在保持期内中抬臂（腕 +0.167 m，步 86 起离开 0.06 m 窗），箱只在腕仍在窗内的约 0.23 s 内被带起约 7 mm（>=5 mm 仅 0.064 s）后回落，未形成持续夹持或 >=5 mm >=0.5 s 抬升；两箱各获 0.126 s/0.059 s lifted 位→grasp=20，总分仍 0。",
+    "假设 G（待验证，下一轮优先）：右手接触位置可能未在 box_2 -y 壁形成与左手对侧的有效夹持——保持期拇指贴 -y 内壁而食指/中指/小指依次外偏 2.5–21 cm（拇指-食指沿 x 相距约 6 cm），中/小指抵达 box_1 +y 壁并伴 box_1 位移 44 mm/lifted 脉冲；但腕后半段离窗、无接触点/力接口，需专门诊断（如延长腕位保持/逐指接触验证）才能确认，不能仅凭 0 分定论。",
+    "假设 D（待验证）：若小速度脉冲能越过 MPC 输出 0.05 硬死区（提高脉冲幅度/持续时间或调整死区相关部署参数），底盘位移可恢复；本轮保持死区参数未验证。round14 底盘路径 1.549 m、终点 (-0.092,-0.237) m、yaw -82.7°，官方 base_arrivals 仍为 0。"
   ],
   "blockers": [
-    "仍无任何有效正分回合（round13 为诊断、官方流程总分 0，无稳定抬箱；latest_valid 仍为 round12 的 0 分）；按交接约定，正分前不做 seed 28–32 扩展验证、不提交比赛官网。",
+    "仍无任何有效正分回合（round14 为诊断、官方流程总分 0 且 grasp=20 完全被 -20 时间惩罚抵消；latest_valid 仍为 round12 的 0 分）；按交接约定，正分前不做 seed 28–32 扩展验证、不提交比赛官网。",
     "模拟器只读接触接口存在缺项（见已验证结论）：无法直接测量单指/单箱接触点与接触力、箱-桌支撑力；只能由 held/lifted 标志、箱体位姿、腕部 FT、FK 几何与录像间接推断。",
-    "本轮诊断结论：延后闭手单独不足；触发后模型只部分闭合即抬臂，需解决闭手保持/抬升时序与夹持几何，属于策略或训练数据层面问题。",
+    "跨流对时缺口：观测位姿流（盒/腕/躯干）相对门控日志滞后 0.2–0.47 s（且随运动变化），flags 无 header，相机另有 ~0.26 s 传输与管线延迟；亚 0.2 s 的跨流重合无法精确判定。",
+    "本轮诊断结论：完全闭合+0.8 s 保持部分改善了持握（0.300 s/最长 0.085 s），但未形成持续夹持；模型在保持期内主动抬臂离窗，右手几何未形成同壁点对侧接触（中/小指落到 box_1 壁），需在腕保持于接触区的前提下专门验证右手接触位置（需用户确认方向，不重训不改官方仿真）。",
     "本轮约束：不重训、不改官方计分/650 步/底盘死区/仿真镜像、不提交官网；进一步仿真实验需用户确认。"
   ],
   "next_steps": [
-    "Issue #4 第 13 轮诊断产物（触发判据、gate 事件、日志/三路画面、分析报告与脱敏汇总）已落盘本机；原始日志、录像、权重与私有路径不公开；诊断回合在进度页单列，不计入可提交策略成绩。",
-    "诊断结论：延后闭手仅带来持握时长小幅增加（0.055→0.144 s），未形成持续夹持也未抬升，单独标记“夹持略改善但未抬升”；下一步若继续，需针对触发后保持闭手与抬臂时序、右手夹持几何做策略/训练数据层面研究，需用户确认方向。",
-    "在有有效正分回合前，不做 seed 28–32 扩展验证，不向比赛官网提交。"
+    "Issue #5 第 14 轮诊断产物（触发判据、gate 事件、日志/三路画面、分析报告与脱敏汇总）已落盘本机；原始日志、录像、权重与私有路径不公开；诊断回合在进度页单列，不计入可提交策略成绩。",
+    "诊断结论：完全闭合保持 0.8 s 模拟时间使 held2 时长增至 0.300 s（2.1 倍）但仍碎片化，箱只被带起约 7 mm 后随模型中抬臂回落，无 >=5 mm >=0.5 s 抬升；单独标记“持握改善但未持续抬升（模型保持期内抬臂）”。",
+    "下一轮若继续，优先验证右手接触位置（在保证双腕留在 box_2 接触区的前提下，例如在位姿窗口中抑制模型中抬臂或延长保持并用逐指/接触证据核对），需用户确认方向；在有有效正分回合前，不做 seed 28–32 扩展验证，不向比赛官网提交。"
   ],
   "current_task": {
-    "id": "issue4-r13-delayed-close-diagnostic-seed28",
-    "title": "Issue #4：第 13 轮 seed 28 诊断——首次下探延后从示范接近手形过渡到完全闭手，直到双腕进入已核对的 box2 夹持位窗口（模拟器位姿开关，单列为诊断、不计入可提交策略成绩）",
-    "status": "已完成（诊断结果已同步；官方流程总分 0；触发已生效但模型触发后仅部分闭合即抬臂，持握时长略增至 0.144 s 仍未持续夹持、未抬升；未重训、未提交官网、未扩种子）",
+    "id": "issue5-r14-fullclose-hold-diagnostic-seed28",
+    "title": "Issue #5：第 14 轮 seed 28 诊断——双腕进入已核对的 box2 夹持位窗口后切到经校验的示范完全闭合手形，在关节限位内保持 0.8 秒模拟时间后交回原模型（模拟器位姿开关，单列为诊断、不计入可提交策略成绩）",
+    "status": "已完成（诊断结果已同步；官方流程总分 0 但 grasp=20 来自两箱各一次亚 0.2 s 的 lifted 位脉冲；反馈达到完全闭合并保持 0.782 s，held2 时长增至 0.300 s 仍碎片化，箱仅被带起约 7 mm 后回落，模型在保持期内抬臂 +0.167 m 并把腕带出接触窗；未重训、未提交官网、未扩种子）",
     "steps": [
-      "读取 Issue #4 原文并核对 round12 脚本/模型入口接口，确定延后闭手诊断开关注入点 — 完成（仅替换手指通道，手臂/底盘/650 步/计分/死区不变）",
-      "固定诊断判据与受影响手指通道映射并写入 gate_criteria.json/md — 完成（运行前固定）",
-      "实现诊断开关并接入第 12 轮观测配置，做单元测试与运行预检 — 完成（UNIT_TEST_OK；位姿最大时延 8.2 ms；三路相机/日志正常落盘）",
-      "运行一局 seed 28 第 13 轮诊断并保存日志与结果 — 完成（有效计分，650 步，官方总分 0，over_sec 26.666，计分 71.666 s）",
-      "分析触发时刻、受影响通道、双方是否同箱持续夹持、持握时长、箱高变化、稳定抬箱与持续离桌，并与第 12 轮基线对比 — 完成（触发步 81；held2 0.144 s/13 脉冲；box2 最大 dz +0.286 mm、侧向滑动 12.07 mm；无 lifted 位、无稳定抬箱；单独标记：夹持略改善但未抬升）",
+      "读取 Issue #5 原文并核对第 13 轮 gate 实现，确定第 14 轮判据（仅窗口触发后的手指形状改为 DEMO_FULL 并保持 0.8 s 模拟时间）— 完成（写入 gate_criteria.json/md，运行前固定）",
+      "实现第 14 轮诊断开关并单元测试 — 完成（UNIT_TEST_OK）",
+      "部署到评测容器、恢复观测配置并运行一局 seed 28 — 完成（有效计分，650 步，官方流程总分 0，grasp 20，over_sec 23.088，计分 68.088 s）",
+      "恢复官方评测脚本并核对 SHA-256 — 完成（与运行前一致）",
+      "分析触发/反馈目标、双腕与指尖相对 box_2 位姿、held/held1/score 脉冲、箱高变化、三路画面与对时缺口 — 完成（触发步 81；FULL 步 81–92 保持 0.808 s sim；反馈目标 9.204–9.986 s 连续 0.782 s；held2 0.2996 s/17 脉冲/最长 0.085 s；box2 最大 dz +7.68 mm 但 >=5 mm 仅 0.064 s；无 >=5 mm >=0.5 s 抬升；发现观测位姿流滞后门控 0.2–0.47 s）",
+      "按 Issue #5 第 3 条分类并与 r12/r13 对比 — 完成（持握变长但未持续；模型有抬臂回撤动作；右手几何未形成同壁点对侧接触，中/小指伸至 box_1 壁区；按规则记录不确定性）",
       "写出本机报告与脱敏汇总，更新 progress/windows 的 handoff/windows/STATUS.md 并推送、核对远端提交 — 完成",
-      "回填 Issue #4 评论（提交链接与脱敏汇总）并汇报终版清单与关键数字 — 完成"
+      "回填 Issue #5 评论（提交链接与脱敏汇总）并汇报终版清单与关键数字 — 完成"
     ],
-    "next_immediate": "本轮已完成；结论为延后闭手仅使持握标志时长略增（0.055→0.144 s），触发后模型仅部分闭合（q≈0.688 降至 0.55）并在 0.27 s 内抬臂，未形成持续夹持或抬升；等待用户决定下一步方向（未做种子扩展与官网提交）"
+    "next_immediate": "本轮已完成；结论为完全闭合保持 0.8 s 模拟时间使 held2 时长由 0.144 s 增至 0.300 s（2.1 倍）但最长仅 0.085 s，仍无持续夹持；模型在保持期内主动抬臂回撤（腕位 +0.167 m，步 86 起离开 0.06 m 窗）把箱带起约 7 mm 后回落；右手拇指/食指不同点且中/小指落到 box_1 壁是优先待验证项，但因腕后半段离窗、无接触力接口，不能仅凭 0 分断定右手位置是唯一原因；等待用户决定下一步方向（未做种子扩展与官网提交）"
   }
 }
