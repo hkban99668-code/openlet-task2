@@ -13,3 +13,17 @@ BOOT_OK CUDA NVIDIA GeForce RTX 4060 Ti torch.Size([1, 39])
 ```
 
 此项仅证明 GPU 启动与推理。额外的直接入口、缺镜像兜底、旧容器清理和 Bash exec 复验另记。
+
+## 完整入口实测（17:58）
+
+- 两种直接容器命令 python、python3 版本均为 3.12.16，直接 python 运行 script_auto_test.py --help 正常。模拟自有旧容器（带原脚本标签）和标签缺失，缺省启动器实际输出 Loaded image、RUN_OK、CLEANUP_RELOAD_OK、EXEC_OK。再跑 CUDA 脚本得到相同 BOOT_OK 和 FINAL_OK。此处测试了原启动器的 Bash 路径。
+- **不建议提交原包。** Mac 实测的菜单 3 在此包调用 dagger，4 才是 auto_test；脚本也不保证已有标签时重载或无终端时保持运行。已从 GitHub 获取并核验 main d87018e 的 package_task2.py 和 run_with_gpu.sh。
+- 另有独立阻塞。真实 auto_test 用单局配置，进程持续占满一个 CPU 核，超过 200 秒没有手部命令；第二次对同一入口开启 Python faulthandler，65 秒抓到下列栈。/opt/ros/noetic/lib/python3/dist-packages/rosgraph/roslogging.py 的 findCaller 遍历到根帧未命中时不前进，卡在第一条日志。帮助和 CUDA 单步都未覆盖该分支。临时修复仅在无父栈帧时调用 logging.Logger.findCaller。必须验证实际动作和结算。
+
+```text
+Timeout (0:01:05)!
+rosgraph/roslogging.py:70 in findCaller
+logging/__init__.py:1672 in _log
+logging/__init__.py:1539 in info
+kuavo_deploy/src/scripts/script_auto_test.py:209 in main
+```
