@@ -167,3 +167,5 @@ model entry: task 2 seed 28 score=35 reason=reset
 ## 20:30 后续对照
 
 按 Issue #6 的新指令，新增 [第 16 轮原单位换块过渡实验](../round16/STATUS.md)，继承已验收的 A，保留本轮 A/B 的原始成绩。
+
+20:49 更新　[第 16 轮](../round16/STATUS.md)的 31、30 均已完成，各 0 分。C 未在触发前复现持箱，不扩种子、不升版。最终定版后由用户通过 UU 取回，仅 Mac 提交。
