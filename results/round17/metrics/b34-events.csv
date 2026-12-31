@@ -1,0 +1,3 @@
+tag,box,joint_lift_s,start_step,end_step,sustained_0_5s,peak_dz_mm,peak_step,contact_at_peak,sim_gaps,wall_pauses,stable_step,stable_wall_s,arrive_step,arrive_wall_s,place_step,place_wall_s,stable_arrive_place
+b34,1,0.0,,,no,3.5,416,0,0,6,,,,,,,0
+b34,2,0.27471,59,61,no,82.78,85,0,0,6,,,,,94,26.36304,0
