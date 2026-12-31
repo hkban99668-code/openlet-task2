@@ -1,0 +1,6 @@
+base30 steps 650 arm_base_max_text_difference 0.0 max_formula_error_rad 0.0 max_SG100_error_rad 5.000000014021566e-08
+2026-12-31 19:15:11,059 - 🧠 MODEL | INFO: Step 0: Executing action [-4.15009677e-01  2.01414809e-01 -5.19070983e-01 -1.48305559e+00
+2026-12-31 19:19:18,594 - 🧠 MODEL | INFO: Step 649: Executing action [-3.6602873e-01 -7.4215725e-02 -1.7048807e-01 -9.4546425e-01
+2026-12-31 19:19:18,898 - 🧠 MODEL | INFO: average step time: 0.400s
+2026-12-31 19:21:15,563 - 🦾 ROBOT | INFO: Episode 1 completed with return code: 0
+score 35 valid_rounds 1

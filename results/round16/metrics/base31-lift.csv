@@ -1,0 +1,3 @@
+tag,box,joint_lift_s,start_step,end_step,sustained_0_5s,peak_dz_mm,peak_step,contact_at_peak,sim_gaps,wall_pauses
+base31,1,1.50938,291,300,yes,138.99,300,1,0,6
+base31,2,0.0,,,no,55.32,443,0,0,6
