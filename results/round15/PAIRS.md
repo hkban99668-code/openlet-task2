@@ -38,6 +38,8 @@ A 为 v1.1.2 原策略，B 仅转换手部量纲。两侧各用 ACT 100k，chunk
 |[base31](metrics/base31.json)|2|0.0|—|否|55.32|443|否|0|
 |[rad31](metrics/rad31.json)|1|0.29149|359–361|否|91.85|398|否|0|
 |[rad31](metrics/rad31.json)|2|7.77238|57–130|是|133.54|86|是|0|
+|[rad32](metrics/rad32.json)|1|0.0|—|否|21.11|394|否|0|
+|[rad32](metrics/rad32.json)|2|0.0802|57–57|否|105.53|70|否|0|
 |[orig28](metrics/orig28.json)|1|0.0|—|否|0.0|0|否|0|
 |[orig28](metrics/orig28.json)|2|0.0|—|否|0.0|0|否|0|
 
