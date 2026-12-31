@@ -1,0 +1,52 @@
+{
+  "model_name": "r15a34",
+  "session_id": "20261231T212912_pid31",
+  "task_id": 2,
+  "valid_rounds": 1,
+  "score_sum": 25,
+  "average": 25.0,
+  "rounds": [
+    {
+      "model_name": "r15a34",
+      "session_id": "20261231T212912_pid31",
+      "task_id": 2,
+      "round": 1,
+      "seed": 34,
+      "finish_reason": "reset",
+      "score": 25,
+      "score_values": {
+        "total": 25,
+        "components": {
+          "grasp": 10,
+          "base_arrivals": 20,
+          "place": 15,
+          "time_penalty": -20.0,
+          "over_sec": 221.938
+        }
+      }
+    }
+  ],
+  "run_rounds": 1,
+  "all_rounds": [
+    {
+      "model_name": "r15a34",
+      "session_id": "20261231T212912_pid31",
+      "task_id": 2,
+      "round": 1,
+      "seed": 34,
+      "finish_reason": "reset",
+      "score": 25,
+      "score_values": {
+        "total": 25,
+        "components": {
+          "grasp": 10,
+          "base_arrivals": 20,
+          "place": 15,
+          "time_penalty": -20.0,
+          "over_sec": 221.938
+        }
+      },
+      "valid": true
+    }
+  ]
+}
