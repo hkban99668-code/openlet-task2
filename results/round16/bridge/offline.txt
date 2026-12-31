@@ -1,0 +1,9 @@
+C_REFILL 100 1 1.0 1.0 0.55 0.55
+C_REFILL 100 1 1.0 1.0 0.6 0.6
+C_REFILL 100 0 1.0 1.0 0.61 0.5
+C_REFILL 100 0 1.0 1.0 0.5 0.601
+C_REFILL 100 0 1.0 1.0 1.0 1.0
+C_REFILL 100 1 1.0 1.0 0.0 0.0
+C_REFILL 200 1 1.0 1.0 0.0 0.0
+C_REFILL 300 1 1.0 1.0 0.0 0.0
+PASS: both, exact threshold, either below threshold, no release, step 5, reset, arms/base, repeated refill
