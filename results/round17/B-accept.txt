@@ -1,0 +1,18 @@
+BUILD sha256:7026b6b6ec24805e26c0734bdfacd2c3be0297b48d9fb99c7c94c2688c3d9708
+manifest sha256:7026b6b6ec24805e26c0734bdfacd2c3be0297b48d9fb99c7c94c2688c3d9708
+config sha256:8cef363b95f392731f35484933c2d9ad62991fdbe9382205d0c8b5785315ba86 amd64 ['bash'] ['/ros_entrypoint.sh'] /root/letools-learning
+layers checked 5
+CRC/DIGEST OK
+UNTAGGED_CLEAN
+STALE_CLEARED_DETACHED_ALIVE
+DIFFIDS_OK
+Python 3.12.16
+Python 3.12.16
+Python 3.12.16
+Python 3.12.16
+usage: script_auto_test.py [-h] --task {auto_test} --config CONFIG [--verbose]
+BOOT_OK CUDA NVIDIA GeForce RTX 4060 Ti torch.Size([1, 39])
+CUDA_PASSED
+BASH_EXEC_OK
+BASH_RUN_OK
+AUDIT_OK
