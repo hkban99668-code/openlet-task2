@@ -9,11 +9,12 @@ A 为 v1.1.2 原策略，B 仅转换手部量纲。两侧各用 ACT 100k，chunk
 |28|[m112s28](metrics/m112s28-average.json)|[rad28](metrics/rad28-average.json)|35|35|+0|1 / 1|0 / 0|
 |29|[base29](metrics/base29-average.json)|[rad29](metrics/rad29-average.json)|0|35|+35|0 / 1|0 / 0|
 |30|[base30](metrics/base30-average.json)|[rad30](metrics/rad30-average.json)|35|0|-35|1 / 0|1 / 0|
+|31|[base31](metrics/base31-average.json)|[rad31](metrics/rad31-average.json)|0|35|+35|0 / 1|1 / 1|
 
 仅纳入双方都已结算的种子。未配对的单局仍列在下方。
 
-- 同入口 29–32 已完成 2/4 对。均分 A 17.50，B 17.50，差 +0.00。累计放置数 A 1，B 1。
-- 含 28 的 28–32 已完成 3/5 对。均分 A 23.33，B 23.33，差 +0.00。累计放置数 A 2，B 2。
+- 同入口 29–32 已完成 3/4 对。均分 A 11.67，B 23.33，差 +11.67。累计放置数 A 1，B 2。
+- 含 28 的 28–32 已完成 4/5 对。均分 A 17.50，B 26.25，差 +8.75。累计放置数 A 2，B 3。
 
 29–32 用相同镜像和直接 auto_test 入口，交错顺序，均避开镜像导出。28 的 A 是独立包菜单 3，B 是直接调用，入口和并行负载有差异。临时日志修复的 [orig28](metrics/orig28-average.json) 得 0 分，单列且不计入上述均分。
 
@@ -35,6 +36,8 @@ A 为 v1.1.2 原策略，B 仅转换手部量纲。两侧各用 ACT 100k，chunk
 |[rad30](metrics/rad30.json)|2|0.0|—|否|0.0|0|否|0|
 |[base31](metrics/base31.json)|1|1.50938|291–300|是|138.99|300|是|0|
 |[base31](metrics/base31.json)|2|0.0|—|否|55.32|443|否|0|
+|[rad31](metrics/rad31.json)|1|0.29149|359–361|否|91.85|398|否|0|
+|[rad31](metrics/rad31.json)|2|7.77238|57–130|是|133.54|86|是|0|
 |[orig28](metrics/orig28.json)|1|0.0|—|否|0.0|0|否|0|
 |[orig28](metrics/orig28.json)|2|0.0|—|否|0.0|0|否|0|
 
