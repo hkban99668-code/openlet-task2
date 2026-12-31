@@ -24,3 +24,9 @@ m112s28 箱 2 在首次抬臂后仍在桌上。约步 527 后出现离桌标志�
 1. 在单独环境用原 v1.1 镜像创建独立源标签，在 results/round15 下运行 `python3 build.py 原镜像独立标签 r15-compat:v112`。仅修复共享日志模块。使用 main d87018e 的 `python3 handoff/windows/package_task2.py r15-compat:v112 新输出路径` 导出，避开正在使用同名比赛标签的环境。
 2. 做 rad 对照时从原镜像取出 kuavo_deploy/src/eval/sim_auto_test.py，运行 `python3 rad/inject.py 原文件路径`，生成于 rad 目录。部署的两个文件为生成的 sim_auto_test.py 与 rad/reflex.py，将它们只读挂载到独立镜像中相同 eval 目录，或作为 build.py 的第三个参数传入 rad 目录构建实验镜像。生成文件 SHA-256 与实际运行版一致，分别为 `c4ea902ec49f4492ae9d83a7a4a10c3f7989ee1b252856e41bb31e6d98016175` 和 `dc93bd30c87d881b4fde9c976f4a01959fef0e6e3da6f127906a967b05868f1c`。
 3. 官方 0.6.1 GPU 环境以独立名称启动 task-id 2 的 model_entry.py，指定对应 seed。等初始化完成，推理配置仅设 eval_episodes=1、seed 和 start_seed 同步；保持 max_episode_steps=650。菜单复验走 python kuavo_deploy/eval.py 选 3，配对对照走 script_auto_test.py --task auto_test --config 单局配置。仅接受 average.json 内 valid_rounds=1、名称和种子匹配、实际结算回合。初始化失败单列。
+
+## 后台显示复核
+
+本机的模拟器使用 GLFW 创建窗口。两局 seed 32 都使用同一独立显示，避免 MuJoCo 在 Windows 主桌面弹出。单独启动已有 0.6.1 GPU 镜像中的 Xorg，使用 dummy 驱动、2560×1440 虚拟屏、禁用 TCP 监听、独立 Xauthority 授权。只对本次仿真启动进程设置独立 DISPLAY 和 XAUTHORITY。推理入口、模型代码、物理和评分保持不变。
+
+启动前在模拟器容器对该显示执行 glxinfo -B，要求 Accelerated 为 yes，渲染器为 D3D12 (NVIDIA GeForce RTX 4060 Ti)。两局都检查到 MuJoCo 窗口仅在虚拟屏，三路相机为 640×480。显示服务已经停用，不会更改系统默认显示。未经验证的显示环境不自动退回主屏幕。
