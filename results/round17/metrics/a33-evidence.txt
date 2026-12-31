@@ -1,0 +1,8 @@
+container image sha256:b357d14684070039194501896e898d78e76caf9e5195ae02e688a08c5a87a685 mounts 0 ID_ENV_OK menu3_s 1.295 CHILD_AUTO_TEST_AFTER_5S_OK MENU_SETTLED
+RTX 4060 Ti D3D12 accelerated, 3 x 640x480, override eval_episodes=1 seed=start_seed=33
+2026-12-31 21:17:37,834 - 🧠 MODEL | INFO: Step 0: Executing action [-4.14764553e-01  2.00897276e-01 -5.18783271e-01 -1.48466945e
+2026-12-31 21:21:20,041 - 🧠 MODEL | INFO: Step 649: Executing action [-4.0659577e-01  1.9603692e-01 -5.0727338e-01 -1.4955223e+0
+2026-12-31 21:21:20,315 - 🧠 MODEL | INFO: average step time: 0.352s
+2026-12-31 21:22:55,303 - 🦾 ROBOT | INFO: Episode 1 completed with return code: 0
+2026-12-31 21:22:55,928 - 🦾 ROBOT | INFO: 任务 auto_test 执行完成
+valid rounds 1, score 25 reason reset
