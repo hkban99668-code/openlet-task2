@@ -12,10 +12,15 @@
   "over_sec": 296.523,
   "sim_hz": 8.493,
   "reason": "reset",
+  "holds1": 0,
+  "above50mm_1_s": 0,
   "held1_s": 0,
   "dz1_mm": 0.0,
   "held1_dz_mm": 0,
+  "holds2": 0,
+  "above50mm_2_s": 0,
   "held2_s": 0,
   "dz2_mm": 0.0,
-  "held2_dz_mm": 0
+  "held2_dz_mm": 0,
+  "last_command_to_score_wall_s": 120.292
 }

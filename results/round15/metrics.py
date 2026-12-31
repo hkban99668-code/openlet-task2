@@ -1,4 +1,5 @@
 """Offline diagnostics only. Never used by the policy."""
+import datetime
 import argparse,bisect,csv,json,re,math,statistics
 from pathlib import Path
 
@@ -30,20 +31,31 @@ def measure(p):
     for i in (1,2):
         z=[(float(b['t_wall']),float(b['pz'])) for b in boxes if 'box_%s/'%i in b['topic'] and t0<=float(b['t_wall'])<=t1+1.0]
         z0=statistics.median(b[1] for b in z[:8])
-        runs=[]; first=last=None
+        # The simulator publishes bimanual_grasped only on transitions.
+        runs=[]; first=None
         for f in flags:
             if f['kind']!='held%d'%i: continue
             t=float(f['t_wall'])
             if not t0<=t<=t1+1.0: continue
-            if first is not None and (f['value']=='0' or t-last>0.16):
-                runs.append((first,last)); first=None
-            if f['value']=='1':
-                if first is None: first=t
-                last=t
-        if first is not None:runs.append((first,last))
+            if f['value']=='1' and first is None: first=t
+            if f['value']=='0' and first is not None:
+                runs.append((first,t)); first=None
+        if first is not None:runs.append((first,min(xt[-1],t1+1.0)))
+        r['holds%d'%i]=len(runs)
+        raised=[]; since=None
+        for t,h in z:
+            if h-z0>=.05:
+                if since is None:since=t
+                raised.append(sim(t)-sim(since))
+            else:since=None
+        r['above50mm_%d_s'%i]=round(max([0]+raised),4)
         r['held%d_s'%i]=round(max([0]+[sim(b)-sim(a) for a,b in runs]),4)
         r['dz%d_mm'%i]=round((max(b[1] for b in z)-z0)*1000,2)
         r['held%d_dz_mm'%i]=round(1000*max([0]+[h-z0 for t,h in z if any(a<=t<=b for a,b in runs)]),2)
+    end=re.findall(r'(20[0-9-]+ [0-9:,]+) - .*Step [0-9]+: Executing action',text)[-1]
+    t=datetime.datetime.strptime(end,'%Y-%m-%d %H:%M:%S,%f').replace(tzinfo=datetime.timezone(datetime.timedelta(hours=8)))
+    event=re.findall(r'\[([0-9.]+)\]: model entry: task 2 seed [0-9]+ score=',(p/'sim.log').read_text(errors='replace'))
+    if event:r['last_command_to_score_wall_s']=round(float(event[-1])-t.timestamp(),3)
     return r
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
