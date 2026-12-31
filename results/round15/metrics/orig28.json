@@ -1,0 +1,21 @@
+{
+  "tag": "orig28",
+  "seed": 28,
+  "steps": 650,
+  "commands": 650,
+  "wall_hz": 2.933,
+  "total": 0,
+  "grasp": 0,
+  "base_arrivals": 0,
+  "place": 0,
+  "time_penalty": -20.0,
+  "over_sec": 296.523,
+  "sim_hz": 8.493,
+  "reason": "reset",
+  "held1_s": 0,
+  "dz1_mm": 0.0,
+  "held1_dz_mm": 0,
+  "held2_s": 0,
+  "dz2_mm": 0.0,
+  "held2_dz_mm": 0
+}
